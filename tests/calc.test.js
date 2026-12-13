@@ -21,10 +21,24 @@ test('acid dose is 0 when pH is already below target, null without alkalinity', 
     assert.equal(C.acidNeededMl({ curPh: 7, targetPh: 6, volume: 10, eqMl: PHOS, alkEq: 0, pMmol: 0 }), null);
 });
 
+test('phosphate balance requires no correction when current and target pH are equal', () => {
+    near(C.signedEq({ curPh: 7.8, targetPh: 7.8, alkEq: 0.003, pMmol: 0.5 }), 0, 1e-12);
+    assert.equal(C.acidNeededMl({ curPh: 7.8, targetPh: 7.8, volume: 10, eqMl: PHOS, alkEq: 0.003, pMmol: 0.5 }), 0);
+});
+
 test('phAfterDose returns the target pH when given the recommended dose', () => {
     const o = { curPh: 7.8, targetPh: 5.8, volume: 10, eqMl: PHOS, alkEq: 0.003, pMmol: 0.5 };
     const ml = C.acidNeededMl(o);
     near(C.phAfterDose({ dose: ml, curPh: 7.8, volume: 10, eqMl: PHOS, alkEq: 0.003, pMmol: 0.5 }).ph, 5.8, 0.01);
+});
+
+test('phosphate correction is based on the change from the measured state', () => {
+    const o = { curPh: 7.8, targetPh: 5.8, volume: 10, eqMl: PHOS, alkEq: 0.003, pMmol: 0.5 };
+    const dose = C.acidNeededMl(o);
+    const result = C.phAfterDose({ dose, curPh: o.curPh, volume: o.volume, eqMl: o.eqMl, alkEq: o.alkEq, pMmol: o.pMmol });
+    near(result.ph, o.targetPh, 0.01);
+    const noPhosphate = C.acidNeededMl({ ...o, pMmol: 0 });
+    assert.ok(dose > noPhosphate, 'protonating phosphate as pH falls must add to the acid demand');
 });
 
 test('phAfterDose reports an exhausted buffer for a huge dose', () => {
@@ -65,6 +79,13 @@ test('fitRates subtracts nutrients already in the water', () => {
     const without = C.fitRates({ n: 9, ca: 8, k: 8 }, [{ ...CAN, norm: 0 }, { ...KN, norm: 0 }], EL, {});
     const withWater = C.fitRates({ n: 9, ca: 8, k: 8 }, [{ ...CAN, norm: 0 }, { ...KN, norm: 0 }], EL, { ca: 4 });
     assert.ok(withWater.rates[0] < without.rates[0] * 0.75, 'calcium nitrate should drop when water already has Ca');
+});
+
+test('fitRates reports source-water nutrients already above target', () => {
+    const r = C.fitRates({ n: 10, ca: 5, k: 0 }, [{ ...CAN, norm: 0 }], EL, { ca: 8 });
+    assert.deepEqual(r.overTarget, [{ key: 'ca', target: 5, water: 8, excess: 3 }]);
+    assert.equal(r.eff.ca, -3);
+    assert.ok(r.rates[0] > 0, 'the fertilizer can still be needed for nitrogen, despite excess calcium');
 });
 
 test('fitRates never returns negative rates and ignores fertilizers that cover nothing', () => {

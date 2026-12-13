@@ -1090,7 +1090,11 @@ function autoFitNorms() {
     const water = { ca: parseVal($('waterCa').value) / 10, mg: parseVal($('waterMg').value) / 10 };
     if (!ferts.length) return show(t('autoFitNoFerts'));
     const fit = Calc.fitRates(te, ferts, FIT_ELEMENTS, water);
-    if (!fit.elements.length) return show(t('autoFitNoTargets'));
+    if (!fit.elements.length) {
+        const excess = FIT_ELEMENTS.filter(e => te[e.key] > 0 && (water[e.key] || 0) > te[e.key] * 1.05)
+            .map(e => `${e.label}: ${(water[e.key] || 0).toFixed(2)} / ${te[e.key].toFixed(2)}`);
+        return show(excess.length ? t('autoFitExcess', { list: excess.join('; ') }) : t('autoFitNoTargets'));
+    }
 
     // Fertilizers that supply none of the targeted elements keep their current rate.
     rowsEl.forEach((row, j) => {
@@ -1108,7 +1112,18 @@ function autoFitNorms() {
         if (dev > 25) poor.push(e.label);
     });
     const avg = (devSum / fit.elements.length).toFixed(1);
-    show(poor.length ? t('autoFitPoor', { list: poor.join(', ') }) : t('autoFitDone', { avg }));
+    // Check every target after fitting, including elements excluded from optimization
+    // because the source water already exceeds their target.
+    const excess = FIT_ELEMENTS.filter(e => te[e.key] > 0).map(e => {
+        const actual = fresh.reduce((acc, f) => acc + f.norm * (f[e.key] || 0), 0) + (water[e.key] || 0);
+        return { label: e.label, actual, target: te[e.key] };
+    }).filter(e => e.actual > e.target * 1.05)
+      .map(e => `${e.label}: ${e.actual.toFixed(2)} / ${e.target.toFixed(2)}`);
+    if (excess.length) {
+        show(t('autoFitExcess', { list: excess.join('; ') }));
+    } else {
+        show(poor.length ? t('autoFitPoor', { list: poor.join(', ') }) : t('autoFitDone', { avg }));
+    }
 }
 
 function copyResults(listId, titleKey) {

@@ -39,7 +39,8 @@
         if (!(o.alkEq > 0)) return null;
         const co2 = o.alkEq / Math.pow(10, o.curPh - PKA1);
         const r = Math.pow(10, o.targetPh - PKA1);
-        return (o.alkEq - r * co2) / (1 + r) - phosLoadEq(o.pMmol || 0, o.targetPh);
+        const phosphateDelta = phosLoadEq(o.pMmol || 0, o.targetPh) - phosLoadEq(o.pMmol || 0, o.curPh);
+        return (o.alkEq - r * co2) / (1 + r) - phosphateDelta;
     }
 
     // Acid dose in ml for the whole tank (0 when no acid is needed), or null if it cannot be computed.
@@ -66,8 +67,12 @@
         if (!(o.dose > 0 && o.eqMl > 0 && o.alkEq > 0 && o.volume > 0)) return null;
         const xa = o.dose * o.eqMl / o.volume;
         const co2 = o.alkEq / Math.pow(10, o.curPh - PKA1);
+        const initialPhosphateLoad = phosLoadEq(o.pMmol || 0, o.curPh);
         const G = ph => {
-            const x = xa + phosLoadEq(o.pMmol || 0, ph);
+            // Only the change in phosphate dissociation consumes/releases protons;
+            // the initial state is already part of the measured solution.
+            const phosphateDelta = phosLoadEq(o.pMmol || 0, ph) - initialPhosphateLoad;
+            const x = xa + phosphateDelta;
             return (o.alkEq - x) - Math.pow(10, ph - PKA1) * (co2 + x);
         };
         if (G(4.5) < 0) return { ph: 4.5, exhausted: true };
@@ -87,10 +92,13 @@
         water = water || {};
         const eff = {};
         elements.forEach(e => { eff[e.key] = (targets[e.key] || 0) - (water[e.key] || 0); });
+        const overTarget = elements
+            .filter(e => (targets[e.key] || 0) > 0 && (water[e.key] || 0) > (targets[e.key] || 0))
+            .map(e => ({ key: e.key, target: targets[e.key], water: water[e.key], excess: water[e.key] - targets[e.key] }));
         const els = elements.filter(e => eff[e.key] > 0);
         const m = ferts.length;
         const x = ferts.map(f => f.norm || 0);
-        if (!m || !els.length) return { rates: x, covered: [], elements: els, eff };
+        if (!m || !els.length) return { rates: x, covered: [], elements: els, eff, overTarget };
         const A = els.map(e => ferts.map(f => e.w * (f[e.key] || 0) / eff[e.key]));
         const b = els.map(e => e.w);
         const G = Array.from({ length: m }, (_, j) => Array.from({ length: m }, (_, k) => A.reduce((acc, r) => acc + r[j] * r[k], 0)));
@@ -109,7 +117,7 @@
             }
             if (maxd < 1e-10) break;
         }
-        return { rates: x, covered, elements: els, eff };
+        return { rates: x, covered, elements: els, eff, overTarget };
     }
 
     // Splits a recipe into stock tanks A and B.
