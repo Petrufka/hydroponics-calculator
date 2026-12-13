@@ -147,6 +147,9 @@ function changeLanguage(lang) {
     } catch(e) {}
 
     calculateAll();
+    // Rebuild the diary table and charts so their empty-state text and dates follow the new locale.
+    if (typeof renderLog === 'function') renderLog();
+    else if (typeof renderLogSystems === 'function') renderLogSystems();
     if (typeof refreshUpdateTexts === 'function') refreshUpdateTexts();
 }
 
@@ -2011,14 +2014,94 @@ function renderAb(ctx) {
 // Measurement log + charts (two single-axis charts, never a dual axis)
 // =====================================================================
 const LOG_KEY = 'hydro_log_v1';
+const LOG_SYSTEMS_KEY = 'hydro_log_systems_v1';
+const LOG_ACTIVE_KEY = 'hydro_log_active_v1';
+const LOG_DEFAULT_NAME = { uk: 'Моя система', ru: 'Моя система', en: 'My system', fr: 'Mon système', de: 'Mein System', es: 'Mi sistema' };
 
-function getLog() {
+function readLogSystems() {
     try {
-        const a = JSON.parse(localStorage.getItem(LOG_KEY) || '[]');
-        return Array.isArray(a) ? a : [];
-    } catch (e) { return []; }
+        const value = JSON.parse(localStorage.getItem(LOG_SYSTEMS_KEY) || 'null');
+        if (Array.isArray(value) && value.length) { const valid = value.filter(s => s && typeof s.id === 'string' && Array.isArray(s.entries)); if (valid.length) return valid; }
+    } catch (e) {}
+    // One-time migration: preserve the existing journal in the first system.
+    let legacy = [];
+    try { const value = JSON.parse(localStorage.getItem(LOG_KEY) || '[]'); if (Array.isArray(value)) legacy = value; } catch (e) {}
+    const initial = [{ id: 'system-default', name: LOG_DEFAULT_NAME[currentLang] || LOG_DEFAULT_NAME.en, entries: legacy }];
+    try { localStorage.setItem(LOG_SYSTEMS_KEY, JSON.stringify(initial)); localStorage.setItem(LOG_ACTIVE_KEY, initial[0].id); } catch (e) {}
+    return initial;
 }
-function setLog(a) { try { localStorage.setItem(LOG_KEY, JSON.stringify(a)); } catch (e) {} }
+let logSystems = readLogSystems();
+let activeLogSystemId = ''; try { activeLogSystemId = localStorage.getItem(LOG_ACTIVE_KEY) || ''; } catch (e) {} activeLogSystemId = activeLogSystemId || logSystems[0].id;
+if (!logSystems.some(s => s.id === activeLogSystemId)) activeLogSystemId = logSystems[0].id;
+
+function saveLogSystems() {
+    try {
+        localStorage.setItem(LOG_SYSTEMS_KEY, JSON.stringify(logSystems));
+        localStorage.setItem(LOG_ACTIVE_KEY, activeLogSystemId);
+    } catch (e) {}
+}
+function activeLogSystem() { return logSystems.find(s => s.id === activeLogSystemId) || logSystems[0]; }
+function getLog() { const system = activeLogSystem(); return system ? system.entries : []; }
+function setLog(entries) { const system = activeLogSystem(); if (system) { system.entries = entries; saveLogSystems(); } }
+function logSystemDisplayName(system) {
+    const defaultNames = Object.values(LOG_DEFAULT_NAME);
+    return system && system.id === 'system-default' && defaultNames.includes(system.name)
+        ? (LOG_DEFAULT_NAME[currentLang] || LOG_DEFAULT_NAME.en)
+        : (system ? system.name : '');
+}
+
+function renderLogSystems() {
+    const select = $('logSystemSelect');
+    if (!select) return;
+    select.innerHTML = logSystems.map(s => '<option value="' + escapeHtml(s.id) + '">' + escapeHtml(logSystemDisplayName(s)) + '</option>').join('');
+    select.value = activeLogSystemId;
+    const ui = LOG_UI_TEXT[currentLang] || LOG_UI_TEXT.en;
+    $('logSystemAdd').textContent = '＋ ' + ui.add;
+    $('logSystemRename').textContent = '✎ ' + ui.rename;
+    $('logSystemDelete').textContent = '× ' + ui.remove;
+    $('logSystemLabel').textContent = ui.system;
+    const chartTitle = $('logChartTitle'); if (chartTitle) chartTitle.textContent = ui.chartTitle;
+    const litersHead = $('logLitersHead'); if (litersHead) litersHead.textContent = ui.liters;
+    const fertHead = $('logFertilizerHead'); if (fertHead) fertHead.textContent = ui.fertilizers;
+    $('logTempLabel').textContent = ui.temp;
+    $('logVolumeLabel').textContent = ui.volume;
+    $('logFertilizerLabel').textContent = ui.fertilizer;
+    $('logFertilizer').placeholder = ui.fertilizerHint;
+}
+function changeLogSystem(id) {
+    if (!logSystems.some(s => s.id === id)) return;
+    activeLogSystemId = id; saveLogSystems(); renderLogSystems(); renderLog();
+}
+function addLogSystem() {
+    const name = prompt(logUiText('newSystemPrompt'), '');
+    if (name === null) return;
+    const clean = name.trim().slice(0, 60);
+    if (!clean) return;
+    const system = { id: 'system-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), name: clean, entries: [] };
+    logSystems.push(system); activeLogSystemId = system.id; saveLogSystems(); renderLogSystems(); renderLog();
+}
+function renameLogSystem() {
+    const system = activeLogSystem(); if (!system) return;
+    const name = prompt(logUiText('renameSystemPrompt'), logSystemDisplayName(system));
+    if (name === null) return;
+    const clean = name.trim().slice(0, 60); if (!clean) return;
+    system.name = clean; saveLogSystems(); renderLogSystems();
+}
+function deleteLogSystem() {
+    if (logSystems.length < 2) { alert(logUiText('keepOneSystem')); return; }
+    const system = activeLogSystem(); if (!system || !confirm(logUiText('deleteSystemConfirm') + ' "' + system.name + '"?')) return;
+    logSystems = logSystems.filter(s => s.id !== system.id); activeLogSystemId = logSystems[0].id;
+    saveLogSystems(); renderLogSystems(); renderLog();
+}
+const LOG_UI_TEXT = {
+    uk: { add:'Додати систему', rename:'Перейменувати', remove:'Видалити', system:'Система / резервуар', temp:'Температура, °C', volume:'Об’єм у баку, л', fertilizer:'Внесені добрива', fertilizerHint:'Назва та кількість', newSystemPrompt:'Назва нової системи:', renameSystemPrompt:'Нова назва системи:', keepOneSystem:'Потрібна щонайменше одна система.', deleteSystemConfirm:'Видалити систему разом з усіма її записами?', invalidEc:'EC має бути невід’ємним числом.', invalidPh:'pH має бути в межах від 0 до 14.', invalidTemp:'Температура має бути від 0 до 60 °C.', invalidVolume:'Об’єм не може бути від’ємним.', chartTitle:'Динаміка EC та pH', liters:'Літри', fertilizers:'Добрива', chartNeed:'Для графіка потрібно щонайменше 2 записи.' },
+    ru: { add:'Добавить систему', rename:'Переименовать', remove:'Удалить', system:'Система / резервуар', temp:'Температура, °C', volume:'Объём в баке, л', fertilizer:'Внесённые удобрения', fertilizerHint:'Название и количество', newSystemPrompt:'Название новой системы:', renameSystemPrompt:'Новое название системы:', keepOneSystem:'Нужна как минимум одна система.', deleteSystemConfirm:'Удалить систему вместе со всеми её записями?', invalidEc:'EC должно быть неотрицательным числом.', invalidPh:'pH должен быть в диапазоне от 0 до 14.', invalidTemp:'Температура должна быть от 0 до 60 °C.', invalidVolume:'Объём не может быть отрицательным.', chartTitle:'Динамика EC и pH', liters:'Литры', fertilizers:'Удобрения', chartNeed:'Для графика нужно минимум 2 записи.' },
+    en: { add:'Add system', rename:'Rename', remove:'Delete', system:'System / reservoir', temp:'Temperature, °C', volume:'Reservoir volume, L', fertilizer:'Fertilizers added', fertilizerHint:'Name and amount', newSystemPrompt:'New system name:', renameSystemPrompt:'System name:', keepOneSystem:'At least one system is required.', deleteSystemConfirm:'Delete this system and all its entries?', invalidEc:'EC must be a non-negative number.', invalidPh:'pH must be between 0 and 14.', invalidTemp:'Temperature must be between 0 and 60 °C.', invalidVolume:'Volume cannot be negative.', chartTitle:'EC and pH over time', liters:'Litres', fertilizers:'Fertilizers', chartNeed:'At least 2 entries are needed for the chart.' },
+    fr: { add:'Ajouter un système', rename:'Renommer', remove:'Supprimer', system:'Système / réservoir', temp:'Température, °C', volume:'Volume du réservoir, L', fertilizer:'Engrais ajoutés', fertilizerHint:'Nom et quantité', newSystemPrompt:'Nom du nouveau système :', renameSystemPrompt:'Nom du système :', keepOneSystem:'Au moins un système est requis.', deleteSystemConfirm:'Supprimer ce système et toutes ses mesures ?', invalidEc:'L’EC doit être un nombre non négatif.', invalidPh:'Le pH doit être compris entre 0 et 14.', invalidTemp:'La température doit être comprise entre 0 et 60 °C.', invalidVolume:'Le volume ne peut pas être négatif.', chartTitle:'Évolution de l’EC et du pH', liters:'Litres', fertilizers:'Engrais', chartNeed:'Il faut au moins 2 entrées pour le graphique.' },
+    de: { add:'System hinzufügen', rename:'Umbenennen', remove:'Löschen', system:'System / Reservoir', temp:'Temperatur, °C', volume:'Tankvolumen, L', fertilizer:'Zugegebene Dünger', fertilizerHint:'Name und Menge', newSystemPrompt:'Name des neuen Systems:', renameSystemPrompt:'Systemname:', keepOneSystem:'Mindestens ein System ist erforderlich.', deleteSystemConfirm:'Dieses System mit allen Einträgen löschen?', invalidEc:'Der EC-Wert muss eine nichtnegative Zahl sein.', invalidPh:'Der pH-Wert muss zwischen 0 und 14 liegen.', invalidTemp:'Die Temperatur muss zwischen 0 und 60 °C liegen.', invalidVolume:'Das Volumen darf nicht negativ sein.', chartTitle:'Verlauf von EC und pH', liters:'Liter', fertilizers:'Dünger', chartNeed:'Für das Diagramm sind mindestens 2 Einträge nötig.' },
+    es: { add:'Añadir sistema', rename:'Renombrar', remove:'Eliminar', system:'Sistema / depósito', temp:'Temperatura, °C', volume:'Volumen del depósito, L', fertilizer:'Fertilizantes añadidos', fertilizerHint:'Nombre y cantidad', newSystemPrompt:'Nombre del nuevo sistema:', renameSystemPrompt:'Nombre del sistema:', keepOneSystem:'Se requiere al menos un sistema.', deleteSystemConfirm:'¿Eliminar este sistema y todas sus mediciones?', invalidEc:'La EC debe ser un número no negativo.', invalidPh:'El pH debe estar entre 0 y 14.', invalidTemp:'La temperatura debe estar entre 0 y 60 °C.', invalidVolume:'El volumen no puede ser negativo.', chartTitle:'Evolución de EC y pH', liters:'Litros', fertilizers:'Fertilizantes', chartNeed:'Se necesitan al menos 2 registros para el gráfico.' }
+};
+function logUiText(key) { return (LOG_UI_TEXT[currentLang] || LOG_UI_TEXT.en)[key]; }
 
 function nowLocalInput() {
     const d = new Date();
@@ -2028,17 +2111,32 @@ function nowLocalInput() {
 
 function addLogEntry() {
     const msg = $('logMsg');
-    const ec = $('logEc').value !== '' ? readEc('logEc') : 0;
-    const ph = $('logPh').value !== '' ? parseVal($('logPh').value) : 0;
-    if (!(ec > 0) && !(ph > 0)) { msg.textContent = t('logNeed'); return; }
+    const ecInput = $('logEc').value.trim();
+    const phInput = $('logPh').value.trim();
+    const ecRaw = ecInput !== '' ? Number(ecInput) : null;
+    const phRaw = phInput !== '' ? Number(phInput) : null;
+    if (ecRaw !== null && (!Number.isFinite(ecRaw) || ecRaw < 0)) { msg.textContent = logUiText('invalidEc'); return; }
+    if (phRaw !== null && (!Number.isFinite(phRaw) || phRaw < 0 || phRaw > 14)) { msg.textContent = logUiText('invalidPh'); return; }
+    const ec = ecInput !== '' ? readEc('logEc') : 0;
+    const ph = phRaw !== null ? phRaw : 0;
+    if (!(ec > 0) && !(ph > 0) && $('logTemp').value === '' && $('logVolume').value === '' && !$('logFertilizer').value.trim() && !$('logNote').value.trim()) { msg.textContent = t('logNeed'); return; }
     msg.textContent = '';
     const log = getLog();
-    log.push({ t: $('logWhen').value || nowLocalInput(), ec: ec > 0 ? +ec.toFixed(4) : null, ph: ph > 0 ? ph : null, note: $('logNote').value.trim().slice(0, 120) });
+    const tempInput = $('logTemp').value.trim();
+    const volumeInput = $('logVolume').value.trim();
+    const temp = tempInput !== '' ? Number(tempInput) : null;
+    const volume = volumeInput !== '' ? Number(volumeInput) : null;
+    if (temp !== null && (!Number.isFinite(temp) || temp < 0 || temp > 60)) { msg.textContent = logUiText('invalidTemp'); return; }
+    if (volume !== null && (!Number.isFinite(volume) || volume < 0)) { msg.textContent = logUiText('invalidVolume'); return; }
+    log.push({ t: $('logWhen').value || nowLocalInput(), ec: ec > 0 ? +ec.toFixed(4) : null, ph: ph > 0 ? ph : null, temp, volume, fertilizer: $('logFertilizer').value.trim().slice(0, 120), note: $('logNote').value.trim().slice(0, 120) });
     log.sort((a, b) => (a.t < b.t ? -1 : a.t > b.t ? 1 : 0));
     setLog(log.slice(-500));
     $('logEc').value = '';
     $('logPh').value = '';
     $('logNote').value = '';
+    $('logTemp').value = '';
+    $('logVolume').value = '';
+    $('logFertilizer').value = '';
     $('logWhen').value = nowLocalInput();
     renderLog();
 }
@@ -2068,10 +2166,11 @@ function renderLog() {
     if (!body) return;
     const log = getLog();
     updateEcUnitUi();
+    renderLogSystems();
     body.innerHTML = log.length
-        ? log.map((e, i) => `<tr><td>${escapeHtml(fmtLogDate(e.t, true))}</td><td>${e.ec > 0 ? fmtEc(e.ec) : '—'}</td><td>${e.ph > 0 ? Number(e.ph).toFixed(2) : '—'}</td><td>${escapeHtml(e.note || '')}</td>
+        ? log.map((e, i) => `<tr><td>${escapeHtml(fmtLogDate(e.t, true))}</td><td>${e.ec > 0 ? fmtEc(e.ec) : '—'}</td><td>${e.ph > 0 ? Number(e.ph).toFixed(2) : '—'}</td><td>${e.temp != null ? Number(e.temp).toFixed(1) + ' °C' : '—'}</td><td>${e.volume != null ? Number(e.volume).toFixed(1) + ' L' : '—'}</td><td>${escapeHtml(e.fertilizer || '')}</td><td>${escapeHtml(e.note || '')}</td>
             <td><button type="button" class="log-del" onclick="deleteLogEntry(${i})" aria-label="Delete">×</button></td></tr>`).reverse().join('')
-        : `<tr><td colspan="5" style="color:var(--ink-3)">${escapeHtml(t('logEmpty'))}</td></tr>`;
+        : `<tr><td colspan="8" style="color:var(--ink-3)">${escapeHtml(t('logEmpty'))}</td></tr>`;
     const ecPts = log.filter(e => e.ec > 0).map(e => ({ x: new Date(e.t).getTime(), y: Calc.ecToUnit(e.ec, ecUnitKey), label: e.t }));
     const phPts = log.filter(e => e.ph > 0).map(e => ({ x: new Date(e.t).getTime(), y: Number(e.ph), label: e.t }));
     drawLogChart('logChartEc', ecPts, 'EC, ' + Calc.ecUnit(ecUnitKey).label, '#257de0', Calc.ecUnit(ecUnitKey).dec === 0 ? 0 : 2);
@@ -2094,7 +2193,7 @@ function drawLogChart(id, pts, title, color, dec) {
     const box = $(id);
     if (!box) return;
     const head = `<div class="lc-title">${escapeHtml(title)}</div>`;
-    if (pts.length < 2) { box.innerHTML = head + `<div class="lc-empty">${escapeHtml(t('logChartNeed'))}</div>`; return; }
+    if (pts.length < 2) { box.innerHTML = head + `<div class="lc-empty">${escapeHtml(logUiText('chartNeed'))}</div>`; return; }
     const W = 480, H = 190, L = 46, R = 14, T = 10, B = 26;
     const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
     const xMin = Math.min(...xs), xMax = Math.max(...xs);
@@ -2131,11 +2230,11 @@ function drawLogChart(id, pts, title, color, dec) {
 
 function exportLogCsv() {
     const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
-    const rows = ['datetime,EC_mS_cm,pH,note'].concat(getLog().map(e => [q(e.t), e.ec ?? '', e.ph ?? '', q(e.note)].join(',')));
+    const rows = ['system,datetime,EC_mS_cm,pH,temperature_C,volume_L,fertilizer,note'].concat(getLog().map(e => [q(activeLogSystem().name), q(e.t), e.ec ?? '', e.ph ?? '', e.temp ?? '', e.volume ?? '', q(e.fertilizer), q(e.note)].join(',')));
     const blob = new Blob(['﻿' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'hydro-log.csv';
+    a.download = 'hydro-log-' + (activeLogSystem().name || 'system').replace(/[^a-z0-9_-]+/gi, '-') + '.csv';
     document.body.appendChild(a);
     a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);

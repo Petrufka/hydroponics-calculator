@@ -23,7 +23,7 @@ with sync_playwright() as p:
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' and 'Failed to load resource' not in m.text else None)
     dialogs = []
-    pg.on('dialog', lambda d: (dialogs.append(d.message), d.accept()))
+    pg.on('dialog', lambda d: (dialogs.append(d.message), d.accept('Test NFT') if d.type == 'prompt' else d.accept()))
 
     # ---- every language page loads, is translated statically, and has no raw i18n keys
     for lang in ['uk', 'ru', 'en', 'fr', 'de', 'es']:
@@ -119,6 +119,16 @@ with sync_playwright() as p:
 
     # Log + charts
     pg.evaluate("switchTab('log')")
+    pg.fill('#logEc', '1.2'); pg.fill('#logPh', '14.1')
+    pg.click('button[onclick="addLogEntry()"]')
+    check('diary rejects pH above 14', pg.evaluate('getLog().length') == 0 and 'pH' in pg.inner_text('#logMsg'))
+    pg.fill('#logEc', ''); pg.fill('#logPh', ''); pg.fill('#logTemp', '-1')
+    pg.click('button[onclick="addLogEntry()"]')
+    check('diary rejects negative temperature', pg.evaluate('getLog().length') == 0 and '60' in pg.inner_text('#logMsg'))
+    pg.fill('#logTemp', ''); pg.fill('#logVolume', '-1')
+    pg.click('button[onclick="addLogEntry()"]')
+    check('diary rejects negative reservoir volume', pg.evaluate('getLog().length') == 0 and ('negative' in pg.inner_text('#logMsg').lower() or 'від’ємним' in pg.inner_text('#logMsg')))
+    pg.fill('#logVolume', '')
     for i, (ec, ph) in enumerate([('1.8', '5.9'), ('1.6', '6.2'), ('1.9', '5.8')]):
         pg.fill('#logWhen', f'2026-11-2{i+1}T10:00'); pg.fill('#logEc', ec); pg.fill('#logPh', ph); pg.fill('#logNote', f'n{i}')
         pg.click('button[onclick="addLogEntry()"]')
@@ -129,7 +139,7 @@ with sync_playwright() as p:
     with pg.expect_download() as dl:
         pg.click('button[onclick="exportLogCsv()"]')
     csv = open(dl.value.path(), encoding='utf-8-sig').read()
-    check('CSV export', csv.startswith('datetime,EC_mS_cm,pH,note') and csv.count('\n') >= 3, csv[:80])
+    check('CSV export uses extended diary schema', csv.startswith('system,datetime,EC_mS_cm,pH,temperature_C,volume_L,fertilizer,note') and csv.count('\n') >= 3, csv[:120])
     pg.click('#logBody tr:first-child .log-del')
     check('delete entry', pg.evaluate("document.querySelectorAll('#logBody tr').length") == 2)
     pg.screenshot(path='/tmp/shot_log.png', full_page=False)
@@ -247,6 +257,17 @@ with sync_playwright() as p:
     tmp.tap('h1')
     check('touch: tapping elsewhere closes it', not tmp.is_visible('#tipBox'))
     tm.close()
+    # Legacy journal migration: preserve old entries and keep the legacy key intact.
+    mig = b.new_context()
+    mig.add_init_script("localStorage.setItem('hydro_log_v1', JSON.stringify([{t:'2026-11-01T10:00',ec:1.7,ph:5.9,note:'legacy entry'}]));")
+    mp = mig.new_page(); mp.route('**/fonts.g*/**', lambda r: r.abort()); mp.goto(BASE)
+    mp.evaluate("switchTab('log')")
+    migrated = mp.evaluate("JSON.parse(localStorage.getItem('hydro_log_systems_v1') || '[]')")
+    legacy = mp.evaluate("JSON.parse(localStorage.getItem('hydro_log_v1') || '[]')")
+    check('legacy journal migrates into default system', len(migrated) == 1 and migrated[0]['id'] == 'system-default' and len(migrated[0]['entries']) == 1 and mp.locator('#logBody tr').count() == 1)
+    check('legacy key remains intact after migration', len(legacy) == 1 and legacy[0]['note'] == 'legacy entry')
+    mig.close()
+
     # blocked localStorage (iOS Quick Look / strict privacy): the app must still start
     bl = b.new_context(); bl.add_init_script("Object.defineProperty(window, 'localStorage', { configurable: true, get() { throw new DOMException('denied', 'SecurityError'); } });")
     blp = bl.new_page(); bl_errs = []; blp.on('pageerror', lambda e: bl_errs.append(str(e))); blp.route('**/fonts.g*/**', lambda r: r.abort())
