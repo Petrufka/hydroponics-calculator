@@ -110,7 +110,8 @@ const i18n = {
         btnCancel: "Скасувати",
         btnSaveModal: "Зберегти",
         btnDelModal: "Видалити",
-        tooltipFertName: "Виберіть з бази добрив або введіть вручну"
+        tooltipFertName: "Виберіть з бази добрив або введіть вручну",
+
     },
     ru: {
         pageTitle: "Калькулятор гидропоники (EC & pH)",
@@ -194,7 +195,8 @@ const i18n = {
         btnCancel: "Отмена",
         btnSaveModal: "Сохранить",
         btnDelModal: "Удалить",
-        tooltipFertName: "Выберите из базы удобрений или введите вручную"
+        tooltipFertName: "Выберите из базы удобрений или введите вручную",
+
     },
     en: {
         pageTitle: "Hydroponics Calculator (EC & pH)",
@@ -278,7 +280,8 @@ const i18n = {
         btnCancel: "Cancel",
         btnSaveModal: "Save",
         btnDelModal: "Delete",
-        tooltipFertName: "Select from fertilizer base or type manually"
+        tooltipFertName: "Select from fertilizer base or type manually",
+
     },
     fr: {
         pageTitle: "Calculateur d'hydroponie (EC & pH)",
@@ -362,7 +365,8 @@ const i18n = {
         btnCancel: "Annuler",
         btnSaveModal: "Enregistrer",
         btnDelModal: "Supprimer",
-        tooltipFertName: "Sélectionner depuis la base ou saisir manuellement"
+        tooltipFertName: "Sélectionner depuis la base ou saisir manuellement",
+
     },
     de: {
         pageTitle: "Hydroponik-Rechner (EC & pH)",
@@ -446,7 +450,8 @@ const i18n = {
         btnCancel: "Abbrechen",
         btnSaveModal: "Speichern",
         btnDelModal: "Löschen",
-        tooltipFertName: "Aus Düngerbasis wählen oder manuell eingeben"
+        tooltipFertName: "Aus Düngerbasis wählen oder manuell eingeben",
+
     },
     es: {
         pageTitle: "Calculadora de Hidroponía (EC & pH)",
@@ -591,6 +596,7 @@ const i18nExtra = {
         "phNorm": "pH знаходиться в нормі, корекція не потрібна.",
         "phAcid": "Потрібно знизити pH на <b>{diff}</b>. Додайте розчин <b>pH- Down (кислота)</b> орієнтовно: <b class=\"g\">{ml} мл</b> на весь об'єм бака ({vol} л). <i>(Вносіть поступово, контролюючи pH-метром!).</i>",
         "phBase": "Потрібно підвищити pH на <b>{diff}</b>. Додайте розчин <b>pH+ Up (луг)</b> орієнтовно: <b class=\"g\">{ml} мл</b> на весь об'єм бака ({vol} л). <i>(Вносіть поступово!).</i>"
+
     },
     "ru": {
         "lblN": "N (общий)",
