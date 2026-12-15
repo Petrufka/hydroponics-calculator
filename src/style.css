@@ -3459,16 +3459,11 @@ body{
 
 
 
-/* Social support links */
+/* Social support icon links */
 .support-card{margin-top:18px}
-.support-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.support-link{display:flex;align-items:center;gap:12px;min-width:0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel-2);color:var(--ink);text-decoration:none;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.support-links{display:flex;align-items:center;gap:14px}
+.support-link{display:grid;place-items:center;width:64px;height:64px;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--panel-2);color:var(--ink);text-decoration:none;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
 .support-link:hover{transform:translateY(-2px);border-color:var(--line-strong);box-shadow:0 6px 18px rgba(20,50,34,.10)}
-.support-link-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;color:#fff;background:#229ed9}
-.support-link-icon svg{width:23px;height:23px}
+.support-link-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:13px;color:#fff;background:#229ed9}
+.support-link-icon svg{width:27px;height:27px}
 .support-tiktok .support-link-icon{background:#171717}
-.support-link strong,.support-link small{display:block}
-.support-link strong{font-size:15px;font-weight:750}
-.support-link small{margin-top:2px;color:var(--ink-3);font-size:12px}
-.support-link-arrow{margin-left:auto;font-size:20px;color:var(--ink-3)}
-@media(max-width:520px){.support-links{grid-template-columns:1fr}.support-link{padding:12px 14px}}
