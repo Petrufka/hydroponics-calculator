@@ -3627,5 +3627,5 @@ body{
 
 /* Slightly shift header social icons left on mobile only. */
 @media(max-width:760px){
-  .app-header .header-social-links{transform:translateX(-6px)!important;}
+  .app-header .header-social-links{transform:translateX(-12px)!important;}
 }
