@@ -3477,3 +3477,7 @@ body{
 .header-social-tiktok{background:rgba(18,20,20,.72);border-color:rgba(255,255,255,.28)}
 .header-social-link:hover{transform:translateY(-1px);background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.55)}
 @media(max-width:760px){.header-social-links{gap:6px;margin-left:0}.header-social-link{width:32px;height:32px;border-radius:9px}.header-social-link svg{width:17px;height:17px}}
+
+/* Keep social icons and language selector together in the header. */
+.header-social-and-lang{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex:0 0 auto;}
+@media(max-width:760px){.header-social-and-lang{gap:7px;max-width:100%;}}
