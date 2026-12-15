@@ -110,11 +110,7 @@ const i18n = {
         btnCancel: "Скасувати",
         btnSaveModal: "Зберегти",
         btnDelModal: "Видалити",
-        tooltipFertName: "Виберіть з бази добрив або введіть вручну"
-        supportTitle: "Підтримка",
-        supportDesc: "Зв’язок зі мною та новини проєкту.",
-        supportTelegramDesc: "Група Tropic Growing",
-        supportTiktokDesc: "Мій профіль",
+        tooltipFertName: "Виберіть з бази добрив або введіть вручну",
 
     },
     ru: {
@@ -199,11 +195,7 @@ const i18n = {
         btnCancel: "Отмена",
         btnSaveModal: "Сохранить",
         btnDelModal: "Удалить",
-        tooltipFertName: "Выберите из базы удобрений или введите вручную"
-        supportTitle: "Поддержка",
-        supportDesc: "Связаться со мной и следить за новостями проекта.",
-        supportTelegramDesc: "Группа Tropic Growing",
-        supportTiktokDesc: "Мой профиль",
+        tooltipFertName: "Выберите из базы удобрений или введите вручную",
 
     },
     en: {
@@ -288,11 +280,7 @@ const i18n = {
         btnCancel: "Cancel",
         btnSaveModal: "Save",
         btnDelModal: "Delete",
-        tooltipFertName: "Select from fertilizer base or type manually"
-        supportTitle: "Support",
-        supportDesc: "Get in touch and follow project updates.",
-        supportTelegramDesc: "Tropic Growing group",
-        supportTiktokDesc: "My profile",
+        tooltipFertName: "Select from fertilizer base or type manually",
 
     },
     fr: {
@@ -377,11 +365,7 @@ const i18n = {
         btnCancel: "Annuler",
         btnSaveModal: "Enregistrer",
         btnDelModal: "Supprimer",
-        tooltipFertName: "Sélectionner depuis la base ou saisir manuellement"
-        supportTitle: "Assistance",
-        supportDesc: "Me contacter et suivre les actualités du projet.",
-        supportTelegramDesc: "Groupe Tropic Growing",
-        supportTiktokDesc: "Mon profil",
+        tooltipFertName: "Sélectionner depuis la base ou saisir manuellement",
 
     },
     de: {
@@ -466,11 +450,7 @@ const i18n = {
         btnCancel: "Abbrechen",
         btnSaveModal: "Speichern",
         btnDelModal: "Löschen",
-        tooltipFertName: "Aus Düngerbasis wählen oder manuell eingeben"
-        supportTitle: "Support",
-        supportDesc: "Kontakt aufnehmen und Projektneuigkeiten verfolgen.",
-        supportTelegramDesc: "Tropic-Growing-Gruppe",
-        supportTiktokDesc: "Mein Profil",
+        tooltipFertName: "Aus Düngerbasis wählen oder manuell eingeben",
 
     },
     es: {
@@ -616,10 +596,6 @@ const i18nExtra = {
         "phNorm": "pH знаходиться в нормі, корекція не потрібна.",
         "phAcid": "Потрібно знизити pH на <b>{diff}</b>. Додайте розчин <b>pH- Down (кислота)</b> орієнтовно: <b class=\"g\">{ml} мл</b> на весь об'єм бака ({vol} л). <i>(Вносіть поступово, контролюючи pH-метром!).</i>",
         "phBase": "Потрібно підвищити pH на <b>{diff}</b>. Додайте розчин <b>pH+ Up (луг)</b> орієнтовно: <b class=\"g\">{ml} мл</b> на весь об'єм бака ({vol} л). <i>(Вносіть поступово!).</i>"
-        supportTitle: "Soporte",
-        supportDesc: "Contacta conmigo y sigue las novedades del proyecto.",
-        supportTelegramDesc: "Grupo Tropic Growing",
-        supportTiktokDesc: "Mi perfil",
 
     },
     "ru": {
