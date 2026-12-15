@@ -3551,3 +3551,47 @@ body{
 @media(prefers-reduced-motion:reduce){
   .app-header .header-social-link{transition:none!important}
 }
+
+
+/* Social links polish v2 — restrained premium finish. */
+.app-header .header-social-links{
+  gap:12px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+.app-header .header-social-link{
+  width:42px!important;height:42px!important;
+  border-radius:14px!important;
+  border:1px solid rgba(232,250,239,.34)!important;
+  box-shadow:0 5px 13px rgba(0,0,0,.20),inset 0 1px 0 rgba(255,255,255,.30)!important;
+}
+.app-header .header-social-link:before{
+  background:linear-gradient(150deg,rgba(255,255,255,.30),rgba(255,255,255,.04) 48%,transparent 72%)!important;
+}
+.app-header .header-social-telegram{
+  background:linear-gradient(150deg,#55c9f4 0%,#20a6e3 48%,#0879bd 100%)!important;
+  border-color:rgba(191,239,255,.72)!important;
+  box-shadow:0 5px 14px rgba(0,145,210,.25),inset 0 1px 0 rgba(255,255,255,.42)!important;
+}
+.app-header .header-social-tiktok{
+  background:linear-gradient(150deg,#34383e 0%,#17191d 52%,#090a0d 100%)!important;
+  border-color:rgba(255,255,255,.42)!important;
+  box-shadow:0 5px 14px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.24)!important;
+}
+.app-header .header-social-link svg{width:22px!important;height:22px!important}
+.app-header .header-social-link:hover{
+  transform:translateY(-3px)!important;
+  filter:brightness(1.08) saturate(1.08)!important;
+}
+.app-header .header-social-telegram:hover{box-shadow:0 9px 20px rgba(0,145,210,.34),0 0 0 3px rgba(73,190,238,.13)!important}
+.app-header .header-social-tiktok:hover{box-shadow:0 9px 20px rgba(0,0,0,.34),0 0 0 3px rgba(255,255,255,.10)!important}
+@media(max-width:760px){
+  .app-header .header-social-links{gap:10px!important}
+  .app-header .header-social-link{width:38px!important;height:38px!important;border-radius:12px!important}
+  .app-header .header-social-link svg{width:20px!important;height:20px!important}
+}
