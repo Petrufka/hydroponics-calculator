@@ -3466,3 +3466,13 @@ body{
 .support-link-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:13px;color:#fff;background:#229ed9}
 .support-link-icon svg{width:27px;height:27px}
 .support-tiktok .support-link-icon{background:#171717}
+
+
+/* Compact social shortcuts integrated into the header */
+.header-social-links{display:flex;align-items:center;gap:8px;flex:0 0 auto;margin-left:2px}
+.header-social-link{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;border:1px solid rgba(225,247,233,.24);background:rgba(9,37,25,.32);color:#f1fff5;text-decoration:none;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.header-social-link svg{width:19px;height:19px;fill:currentColor}
+.header-social-telegram{background:rgba(34,158,217,.82);border-color:rgba(210,242,255,.35)}
+.header-social-tiktok{background:rgba(18,20,20,.72);border-color:rgba(255,255,255,.28)}
+.header-social-link:hover{transform:translateY(-1px);background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.55)}
+@media(max-width:760px){.header-social-links{gap:6px;margin-left:0}.header-social-link{width:32px;height:32px;border-radius:9px}.header-social-link svg{width:17px;height:17px}}
