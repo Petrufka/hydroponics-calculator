@@ -3457,3 +3457,174 @@ body{
  .container > section.card[data-tab]{padding:21px 15px!important}
 }
 
+
+/* Social support icon links */
+.support-card{margin-top:18px}
+.support-links{display:flex;align-items:center;gap:14px}
+.support-link{display:grid;place-items:center;width:64px;height:64px;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--panel-2);color:var(--ink);text-decoration:none;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.support-link:hover{transform:translateY(-2px);border-color:var(--line-strong);box-shadow:0 6px 18px rgba(20,50,34,.10)}
+.support-link-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:13px;color:#fff;background:#229ed9}
+.support-link-icon svg{width:27px;height:27px}
+.support-tiktok .support-link-icon{background:#171717}
+
+
+/* Compact social shortcuts integrated into the header */
+.header-social-links{display:flex;align-items:center;gap:8px;flex:0 0 auto;margin-left:2px}
+.header-social-link{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;border:1px solid rgba(225,247,233,.24);background:rgba(9,37,25,.32);color:#f1fff5;text-decoration:none;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.header-social-link svg{width:19px;height:19px;fill:currentColor}
+.header-social-telegram{background:rgba(34,158,217,.82);border-color:rgba(210,242,255,.35)}
+.header-social-tiktok{background:rgba(18,20,20,.72);border-color:rgba(255,255,255,.28)}
+.header-social-link:hover{transform:translateY(-1px);background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.55)}
+@media(max-width:760px){.header-social-links{gap:6px;margin-left:0}.header-social-link{width:32px;height:32px;border-radius:9px}.header-social-link svg{width:17px;height:17px}}
+
+/* Keep social icons and language selector together in the header. */
+.header-social-and-lang{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex:0 0 auto;}
+@media(max-width:760px){.header-social-and-lang{gap:7px;max-width:100%;}}
+
+
+
+/* Social icons sit directly beside the language selector. */
+.app-header .header-social-and-lang{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-end!important;gap:10px!important;flex-wrap:nowrap!important;min-width:0!important;}
+.app-header .header-social-and-lang .header-social-links{display:flex!important;align-items:center!important;flex:0 0 auto!important;margin:0!important;}
+@media(max-width:760px){.app-header .header-social-and-lang{gap:7px!important;max-width:100%!important;}}
+
+
+/* Refined social buttons: crisp brand marks, depth and accessible interaction. */
+.app-header .header-social-links{
+  gap:13px!important;
+  padding:4px!important;
+  border:1px solid rgba(224,248,233,.16)!important;
+  border-radius:16px!important;
+  background:rgba(5,28,19,.20)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 5px 16px rgba(0,0,0,.10)!important;
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+}
+.app-header .header-social-link{
+  position:relative!important;
+  isolation:isolate!important;
+  width:38px!important;height:38px!important;
+  overflow:hidden!important;
+  border:1px solid rgba(255,255,255,.30)!important;
+  border-radius:12px!important;
+  color:#fff!important;
+  box-shadow:0 3px 9px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.24)!important;
+  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease!important;
+}
+.app-header .header-social-link:before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(145deg,rgba(255,255,255,.24),transparent 58%);
+  pointer-events:none;
+}
+.app-header .header-social-link svg{
+  width:21px!important;height:21px!important;
+  fill:currentColor!important;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.18));
+}
+.app-header .header-social-telegram{
+  background:linear-gradient(145deg,#39b9ef 0%,#168bd0 58%,#0874b8 100%)!important;
+  border-color:rgba(180,235,255,.62)!important;
+}
+.app-header .header-social-tiktok{
+  background:linear-gradient(145deg,#25272b 0%,#101114 68%,#08090b 100%)!important;
+  border-color:rgba(255,255,255,.34)!important;
+}
+.app-header .header-social-tiktok svg{
+  filter:drop-shadow(-1.2px 0 0 #25f4ee) drop-shadow(1.2px 0 0 #fe2c55) drop-shadow(0 1px 1px rgba(0,0,0,.35))!important;
+}
+.app-header .header-social-link:hover{
+  transform:translateY(-2px) scale(1.04)!important;
+  filter:brightness(1.10)!important;
+  box-shadow:0 7px 16px rgba(0,0,0,.24),0 0 0 2px rgba(230,255,239,.12)!important;
+}
+.app-header .header-social-link:active{transform:translateY(0) scale(.97)!important}
+.app-header .header-social-link:focus-visible{
+  outline:3px solid rgba(202,255,220,.95)!important;
+  outline-offset:3px!important;
+}
+@media(max-width:760px){
+  .app-header .header-social-links{gap:10px!important;padding:3px!important;border-radius:13px!important}
+  .app-header .header-social-link{width:34px!important;height:34px!important;border-radius:10px!important}
+  .app-header .header-social-link svg{width:19px!important;height:19px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .app-header .header-social-link{transition:none!important}
+}
+
+
+/* Social links polish v2 — restrained premium finish. */
+.app-header .header-social-links{
+  gap:12px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+.app-header .header-social-link{
+  width:42px!important;height:42px!important;
+  border-radius:14px!important;
+  border:1px solid rgba(232,250,239,.34)!important;
+  box-shadow:0 5px 13px rgba(0,0,0,.20),inset 0 1px 0 rgba(255,255,255,.30)!important;
+}
+.app-header .header-social-link:before{
+  background:linear-gradient(150deg,rgba(255,255,255,.30),rgba(255,255,255,.04) 48%,transparent 72%)!important;
+}
+.app-header .header-social-telegram{
+  background:linear-gradient(150deg,#55c9f4 0%,#20a6e3 48%,#0879bd 100%)!important;
+  border-color:rgba(191,239,255,.72)!important;
+  box-shadow:0 5px 14px rgba(0,145,210,.25),inset 0 1px 0 rgba(255,255,255,.42)!important;
+}
+.app-header .header-social-tiktok{
+  background:linear-gradient(150deg,#34383e 0%,#17191d 52%,#090a0d 100%)!important;
+  border-color:rgba(255,255,255,.42)!important;
+  box-shadow:0 5px 14px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.24)!important;
+}
+.app-header .header-social-link svg{width:22px!important;height:22px!important}
+.app-header .header-social-link:hover{
+  transform:translateY(-3px)!important;
+  filter:brightness(1.08) saturate(1.08)!important;
+}
+.app-header .header-social-telegram:hover{box-shadow:0 9px 20px rgba(0,145,210,.34),0 0 0 3px rgba(73,190,238,.13)!important}
+.app-header .header-social-tiktok:hover{box-shadow:0 9px 20px rgba(0,0,0,.34),0 0 0 3px rgba(255,255,255,.10)!important}
+@media(max-width:760px){
+  .app-header .header-social-links{gap:10px!important}
+  .app-header .header-social-link{width:38px!important;height:38px!important;border-radius:12px!important}
+  .app-header .header-social-link svg{width:20px!important;height:20px!important}
+}
+
+
+/* Header social links — matched to the deep-green botanical header. */
+.app-header .header-social-link{
+  color:#e9f7ed!important;
+  background:linear-gradient(145deg,rgba(207,242,215,.16) 0%,rgba(24,91,57,.72) 48%,rgba(5,34,22,.88) 100%)!important;
+  border:1px solid rgba(190,231,197,.38)!important;
+  box-shadow:0 5px 15px rgba(0,18,10,.24),inset 0 1px 0 rgba(238,255,241,.22),inset 0 -1px 0 rgba(0,0,0,.18)!important;
+}
+.app-header .header-social-link:before{
+  background:linear-gradient(145deg,rgba(232,255,236,.22),rgba(185,237,112,.05) 52%,transparent 78%)!important;
+}
+.app-header .header-social-telegram,
+.app-header .header-social-tiktok{
+  background:linear-gradient(145deg,rgba(207,242,215,.16) 0%,rgba(24,91,57,.72) 48%,rgba(5,34,22,.88) 100%)!important;
+  border-color:rgba(190,231,197,.38)!important;
+}
+.app-header .header-social-tiktok svg{
+  filter:drop-shadow(0 0 3px rgba(185,237,112,.34))!important;
+}
+.app-header .header-social-telegram svg{
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.28))!important;
+}
+.app-header .header-social-link:hover{
+  background:linear-gradient(145deg,rgba(185,237,112,.24),rgba(31,111,67,.88) 52%,rgba(7,48,29,.96))!important;
+  border-color:rgba(185,237,112,.76)!important;
+  box-shadow:0 8px 20px rgba(0,18,10,.30),0 0 0 3px rgba(185,237,112,.10),inset 0 1px 0 rgba(245,255,241,.30)!important;
+}
+
+
+/* Slightly shift header social icons left on mobile only. */
+@media(max-width:760px){
+  .app-header .header-social-links{transform:translateX(-12px)!important;}
+}
