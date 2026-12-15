@@ -3480,3 +3480,7 @@ body{
 /* Keep social icons and language selector together in the header. */
 .header-social-and-lang{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex:0 0 auto;}
 @media(max-width:760px){.header-social-and-lang{gap:7px;max-width:100%;}}
+
+/* Keep the social shortcuts inside the main header brand row. */
+.app-header .header-left{min-width:0;}
+.app-header .header-left .header-social-links{margin-left:auto;flex:0 0 auto;align-self:center;}
