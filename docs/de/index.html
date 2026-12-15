@@ -3,7 +3,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/><meta content="d92dd60427" name="app-build"/><meta content="1.8.7" name="app-version"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/><meta content="3c5ed66641" name="app-build"/><meta content="1.8.7" name="app-version"/>
 <title id="pageTitle">Hydroponik-Rechner (EC &amp; pH) — Düngerdosierung, pH, EC</title>
 <meta content="Kostenloser Hydroponik-Rechner: Düngermengen pro Tank, EC, pH, Säuredosis und Wassernachfüllung. Profile für Tomate, Gurke, Erdbeere, Zitrone." id="metaDesc" name="description"/>
 <meta content="калькулятор гідропоніки, гідропоніка, EC, pH, розрахунок добрив, живильний розчин, hydroponics calculator, nutrient solution, Kristalon, кальцієва селітра" name="keywords"/>
@@ -788,6 +788,7 @@ html body .app-header .brand-chips span{padding:2px 8px!important}
 <style id="header-controls-right-v81">
 /* Correctly place language selector and EC/pH indicators at the right edge. */
 html body .app-header .app-header-inner{
+  padding:12px 24px!important;
   display:grid!important;
   grid-template-columns:minmax(0,1fr) auto!important;
   align-items:center!important;
@@ -979,8 +980,229 @@ html body .app-header .app-header-inner > div:nth-child(2) .hdr-tools{
     max-width:100%!important;
   }
 }
+/* Compact the PC layout when desktop mode is viewed in a tablet-sized viewport. */
+@media (min-width:761px) and (max-width:1100px){
+  html body .app-header .app-header-inner{
+    min-height:0!important;
+    padding:7px 18px!important;
+    row-gap:6px!important;
+  }
+  html body .app-header .brand-logo{
+    width:48px!important;height:48px!important;flex-basis:48px!important;
+  }
+  html body .app-header .brand-logo svg{width:33px!important;height:33px!important}
+  html body .app-header .header-left{gap:10px!important}
+  html body .app-header .brand-chips{margin-top:3px!important;gap:4px!important}
+  html body .app-header .app-header-inner > div:nth-child(2){gap:6px!important}
+  html body .app-header .readout{padding:5px 10px!important}
+}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Hydroponik-Rechner", "description": "Kostenloser Hydroponik-Rechner: Düngermengen pro Tank, EC, pH, Säuredosis und Wassernachfüllung. Profile für Tomate, Gurke, Erdbeere, Zitrone.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": "de", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "UAH"}, "softwareVersion": "1.8.7", "url": "https://vilyam2430.github.io/hydroponics-calculator/de/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "de", "mainEntity": [{"@type": "Question", "name": "Welchen EC brauche ich in der Hydroponik?", "acceptedAnswer": {"@type": "Answer", "text": "Sämlinge brauchen etwa 0,8–1,2 mS/cm, Salat und Kräuter 1,2–1,8, fruchtende Tomaten, Gurken und Paprika 2,0–3,0. Beginnen Sie niedrig, steigern Sie nach Pflanzenreaktion und prüfen Sie immer mit einem Leitwertmesser."}}, {"@type": "Question", "name": "Welchen pH sollte die Lösung haben?", "acceptedAnswer": {"@type": "Answer", "text": "Für die meisten Kulturen 5,5–6,5. In diesem Bereich nehmen Pflanzen Nährstoffe am besten auf. Der pH driftet täglich — messen Sie ihn und korrigieren Sie in kleinen Schritten mit Säure oder Base."}}, {"@type": "Question", "name": "Wozu Tank A und B?", "acceptedAnswer": {"@type": "Answer", "text": "Im Konzentrat bildet Calcium mit Sulfaten und Phosphaten einen unlöslichen Niederschlag (Gips, Calciumphosphat). Darum kommt Calciumnitrat in Tank A, Sulfate und Phosphate in Tank B; gemischt wird erst in der verdünnten Arbeitslösung."}}, {"@type": "Question", "name": "Wie finde ich die Alkalität (KH) meines Wassers heraus?", "acceptedAnswer": {"@type": "Answer", "text": "Nutzen Sie einen Aquarien-KH-Test oder fragen Sie Ihr Wasserwerk nach dem Analysebericht. Leitungswasser hat typischerweise 100–250 mg/L CaCO₃ (etwa 6–14 °dH). Die Alkalität bestimmt, wie viel Säure für den Ziel-pH nötig ist."}}, {"@type": "Question", "name": "Wie oft sollte ich die Nährlösung wechseln?", "acceptedAnswer": {"@type": "Answer", "text": "Meist alle 1–2 Wochen. Dazwischen Wasser nachfüllen: Steigt der EC, trinken die Pflanzen mehr Wasser als Salze — nur Wasser nötig; sinkt er, Dünger zugeben. Der Tab „EC“ nennt die Mengen."}}, {"@type": "Question", "name": "Was ist der Unterschied zwischen mS/cm, µS/cm und ppm?", "acceptedAnswer": {"@type": "Answer", "text": "1 mS/cm = 1000 µS/cm. TDS-Geräte zeigen ppm: 1 mS/cm ≈ 500 ppm (NaCl-Skala) oder ≈ 700 ppm (KCl-Skala) — siehe Anleitung. Im Kopf des Rechners können Sie Ihre Einheit wählen."}}]}</script>
+<style id="header-social-final-v84">
+/* Final authoritative header layout: reserve separate space for the title and controls. */
+html body .app-header .app-header-inner{
+  display:grid!important;
+  grid-template-columns:minmax(420px,1.05fr) minmax(480px,.95fr)!important;
+  align-items:center!important;
+  column-gap:24px!important;
+}
+html body .app-header .app-header-inner > .header-left{
+  grid-column:1!important;
+  min-width:0!important;
+  max-width:100%!important;
+}
+html body .app-header .app-header-inner > div:nth-child(2){
+  grid-column:2!important;
+  justify-self:stretch!important;
+  align-self:center!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:center!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+html body .app-header .header-social-and-lang{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  align-self:stretch!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  gap:6px!important;
+}
+html body .app-header .header-social-links{
+  display:flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  gap:6px!important;
+  margin:0!important;
+  padding:0!important;
+  transform:none!important;
+}
+html body .app-header #langDropdown{
+  flex:0 0 auto!important;
+  margin:0!important;
+}
+@media(min-width:1101px){
+  html body .app-header .app-header-inner{
+    min-height:0!important;
+    padding-top:7px!important;
+    padding-bottom:7px!important;
+  }
+  html body .app-header .app-header-inner > div:nth-child(2){
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    grid-template-rows:auto auto!important;
+    align-items:center!important;
+    column-gap:14px!important;
+    row-gap:4px!important;
+  }
+  html body .app-header .app-header-inner > div:nth-child(2) > .header-social-and-lang{
+    grid-column:2!important;
+    grid-row:1!important;
+    justify-self:end!important;
+    width:auto!important;
+  }
+  html body .app-header .app-header-inner > div:nth-child(2) > .hdr-tools{
+    grid-column:1!important;
+    grid-row:1!important;
+    justify-self:start!important;
+    flex-wrap:nowrap!important;
+    gap:8px!important;
+  }
+  html body .app-header .app-header-inner > div:nth-child(2) > .readouts{
+    grid-column:1 / -1!important;
+    grid-row:2!important;
+    justify-self:end!important;
+    gap:8px!important;
+  }
+  html body .app-header .readout{
+    min-width:140px!important;
+    padding:5px 10px!important;
+  }
+  html body .app-header #headerTotalEc,
+  html body .app-header #headerTotalPh{font-size:1.75rem!important;}
+}
+@media(max-width:1100px){
+  html body .app-header .app-header-inner{
+    grid-template-columns:minmax(0,1fr)!important;
+    row-gap:12px!important;
+  }
+  html body .app-header .app-header-inner > .header-left,
+  html body .app-header .app-header-inner > div:nth-child(2){
+    grid-column:1!important;
+  }
+  html body .app-header .app-header-inner > div:nth-child(2){
+    width:100%!important;
+    align-items:stretch!important;
+  }
+  html body .app-header .header-social-and-lang{
+    align-self:flex-end!important;
+    width:auto!important;
+    max-width:100%!important;
+  }
+}
+@media(max-width:760px){
+  html body .app-header .app-header-inner{
+    row-gap:9px!important;
+  }
+  html body .app-header .header-social-and-lang{
+    gap:4px!important;
+  }
+  html body .app-header .header-social-links{
+    transform:translateX(38px)!important;
+  }
+}
+
+/* Tablet/compact-desktop header: balanced two-column alignment. */
+@media (min-width:761px) and (max-width:1100px){
+  html body .app-header .app-header-inner{
+    display:grid!important;
+    grid-template-columns:minmax(0,0.92fr) minmax(0,1.08fr)!important;
+    align-items:center!important;
+    column-gap:18px!important;
+    row-gap:8px!important;
+    min-height:0!important;
+    padding:10px 18px!important;
+  }
+  html body .app-header .app-header-inner > .header-left{
+    grid-column:1!important;
+    grid-row:1!important;
+    align-self:center!important;
+    min-width:0!important;
+  }
+  html body .app-header .app-header-inner > div:nth-child(2){
+    grid-column:2!important;
+    grid-row:1!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    grid-template-rows:auto auto!important;
+    align-items:center!important;
+    justify-items:stretch!important;
+    align-content:center!important;
+    gap:7px 10px!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+  }
+  html body .app-header .header-social-and-lang{
+    grid-column:1 / -1!important;
+    grid-row:1!important;
+    justify-self:end!important;
+    align-self:center!important;
+    width:auto!important;
+    gap:7px!important;
+  }
+  html body .app-header .header-social-links{gap:5px!important}
+  html body .app-header .header-social-link{width:34px!important;height:34px!important}
+  html body .app-header #langDropdown{margin:0!important}
+  html body .app-header .hdr-tools{
+    grid-column:1!important;
+    grid-row:2!important;
+    justify-self:start!important;
+    align-self:center!important;
+    flex-wrap:wrap!important;
+    gap:6px!important;
+    min-width:0!important;
+  }
+  html body .app-header .hdr-ecunit{padding:5px 7px!important}
+  html body .app-header .hdr-ecunit select{min-width:86px!important;height:29px!important}
+  html body .app-header .btn-share{min-height:34px!important;padding:5px 9px!important}
+  html body .app-header .readouts{
+    grid-column:2!important;
+    grid-row:2!important;
+    justify-self:end!important;
+    align-self:center!important;
+    display:flex!important;
+    flex-wrap:nowrap!important;
+    gap:6px!important;
+    min-width:0!important;
+  }
+  html body .app-header .readout{
+    min-width:0!important;
+    width:clamp(112px,13vw,148px)!important;
+    padding:5px 8px!important;
+    box-sizing:border-box!important;
+  }
+  html body .app-header .readout-label{font-size:10px!important;line-height:1.15!important}
+  html body .app-header #headerTotalEc,
+  html body .app-header #headerTotalPh{font-size:1.45rem!important;line-height:1.1!important}
+  html body .app-header .brand-logo{
+    width:48px!important;height:48px!important;flex:0 0 48px!important;
+    border-radius:14px!important;
+  }
+  html body .app-header .brand-logo svg{width:33px!important;height:33px!important}
+  html body .app-header .header-left{gap:10px!important}
+  html body .app-header h1{font-size:clamp(1.15rem,2vw,1.5rem)!important;line-height:1.12!important}
+  html body .app-header .app-sub{font-size:11px!important;line-height:1.25!important;margin-top:3px!important}
+  html body .app-header .brand-chips{margin-top:4px!important;gap:4px!important}
+  html body .app-header .brand-chips span{padding:2px 6px!important;font-size:9px!important}
+}
+</style>
 <style id="header-laptop-overflow-fix-v92">
 /* v92: override the legacy max-content header wrapper on laptop widths. */
 @media (min-width:1101px) and (max-width:1439px){
@@ -1026,7 +1248,7 @@ html body .app-header .app-header-inner > div:nth-child(2) .hdr-tools{
   }
 }
 </style>
-</head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Hydroponik-Rechner", "description": "Kostenloser Hydroponik-Rechner: Düngermengen pro Tank, EC, pH, Säuredosis und Wassernachfüllung. Profile für Tomate, Gurke, Erdbeere, Zitrone.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": "de", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "UAH"}, "softwareVersion": "1.8.7", "url": "https://vilyam2430.github.io/hydroponics-calculator/de/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "de", "mainEntity": [{"@type": "Question", "name": "Welchen EC brauche ich in der Hydroponik?", "acceptedAnswer": {"@type": "Answer", "text": "Sämlinge brauchen etwa 0,8–1,2 mS/cm, Salat und Kräuter 1,2–1,8, fruchtende Tomaten, Gurken und Paprika 2,0–3,0. Beginnen Sie niedrig, steigern Sie nach Pflanzenreaktion und prüfen Sie immer mit einem Leitwertmesser."}}, {"@type": "Question", "name": "Welchen pH sollte die Lösung haben?", "acceptedAnswer": {"@type": "Answer", "text": "Für die meisten Kulturen 5,5–6,5. In diesem Bereich nehmen Pflanzen Nährstoffe am besten auf. Der pH driftet täglich — messen Sie ihn und korrigieren Sie in kleinen Schritten mit Säure oder Base."}}, {"@type": "Question", "name": "Wozu Tank A und B?", "acceptedAnswer": {"@type": "Answer", "text": "Im Konzentrat bildet Calcium mit Sulfaten und Phosphaten einen unlöslichen Niederschlag (Gips, Calciumphosphat). Darum kommt Calciumnitrat in Tank A, Sulfate und Phosphate in Tank B; gemischt wird erst in der verdünnten Arbeitslösung."}}, {"@type": "Question", "name": "Wie finde ich die Alkalität (KH) meines Wassers heraus?", "acceptedAnswer": {"@type": "Answer", "text": "Nutzen Sie einen Aquarien-KH-Test oder fragen Sie Ihr Wasserwerk nach dem Analysebericht. Leitungswasser hat typischerweise 100–250 mg/L CaCO₃ (etwa 6–14 °dH). Die Alkalität bestimmt, wie viel Säure für den Ziel-pH nötig ist."}}, {"@type": "Question", "name": "Wie oft sollte ich die Nährlösung wechseln?", "acceptedAnswer": {"@type": "Answer", "text": "Meist alle 1–2 Wochen. Dazwischen Wasser nachfüllen: Steigt der EC, trinken die Pflanzen mehr Wasser als Salze — nur Wasser nötig; sinkt er, Dünger zugeben. Der Tab „EC“ nennt die Mengen."}}, {"@type": "Question", "name": "Was ist der Unterschied zwischen mS/cm, µS/cm und ppm?", "acceptedAnswer": {"@type": "Answer", "text": "1 mS/cm = 1000 µS/cm. TDS-Geräte zeigen ppm: 1 mS/cm ≈ 500 ppm (NaCl-Skala) oder ≈ 700 ppm (KCl-Skala) — siehe Anleitung. Im Kopf des Rechners können Sie Ihre Einheit wählen."}}]}</script></head>
 <body>
 <header class="app-header">
 <div class="app-header-inner">
@@ -1826,5 +2048,102 @@ html body .app-header .app-header-inner > div:nth-child(2) .hdr-tools{
   html{
     overflow-x:clip!important;
   }
+}
+</style>
+<style id="header-polish-v85">
+/* Visual refinement only: consistent rhythm, quieter surfaces and aligned readouts. */
+html body .app-header .app-header-inner{
+  row-gap:10px!important;
+}
+html body .app-header .header-left{
+  align-items:center!important;
+}
+html body .app-header .header-left h1{
+  letter-spacing:-.025em!important;
+  text-wrap:balance!important;
+}
+html body .app-header .header-left .app-sub{
+  color:rgba(239,250,242,.82)!important;
+  letter-spacing:.005em!important;
+}
+html body .app-header .brand-chips span{
+  border:1px solid rgba(214,244,222,.22)!important;
+  background:rgba(226,249,232,.09)!important;
+  color:rgba(241,252,244,.88)!important;
+  border-radius:999px!important;
+}
+html body .app-header .header-social-and-lang,
+html body .app-header .hdr-tools{
+  align-items:center!important;
+}
+html body .app-header .hdr-tools{
+  gap:9px!important;
+}
+html body .app-header .hdr-ecunit{
+  border:1px solid rgba(210,239,218,.22)!important;
+  border-radius:12px!important;
+  background:rgba(2,23,14,.28)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08)!important;
+}
+html body .app-header .hdr-ecunit select{
+  border-radius:8px!important;
+}
+html body .app-header .btn-share{
+  border-radius:11px!important;
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease!important;
+}
+html body .app-header .btn-share:hover{
+  transform:translateY(-1px)!important;
+  filter:brightness(1.06)!important;
+}
+html body .app-header .readouts{
+  align-items:stretch!important;
+}
+html body .app-header .readout{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  gap:3px!important;
+  min-height:58px!important;
+  border:1px solid rgba(210,239,218,.25)!important;
+  border-radius:14px!important;
+  background:linear-gradient(145deg,rgba(239,255,243,.13),rgba(4,34,21,.36))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 5px 14px rgba(0,15,8,.13)!important;
+}
+html body .app-header .readout-label{
+  color:rgba(230,246,235,.76)!important;
+  font-weight:650!important;
+  letter-spacing:.055em!important;
+}
+html body .app-header .readout-value{
+  font-variant-numeric:tabular-nums!important;
+  font-weight:750!important;
+  letter-spacing:-.025em!important;
+}
+html body .app-header .header-social-link,
+html body .app-header #langDropdown{
+  flex-shrink:0!important;
+}
+html body .app-header :is(.header-social-link,.btn-share,#langDropdown):focus-visible{
+  outline:2px solid rgba(196,239,139,.95)!important;
+  outline-offset:3px!important;
+}
+@media (min-width:1101px){
+  html body .app-header .app-header-inner{column-gap:28px!important}
+  html body .app-header .readout{min-height:56px!important}
+}
+@media (min-width:761px) and (max-width:1100px){
+  html body .app-header .app-header-inner{column-gap:20px!important}
+  html body .app-header .readout{min-height:54px!important}
+  html body .app-header .readout-value{letter-spacing:-.02em!important}
+}
+@media (max-width:760px){
+  html body .app-header .app-header-inner{row-gap:11px!important}
+  html body .app-header .header-left h1{font-size:clamp(1.08rem,5vw,1.3rem)!important}
+  html body .app-header .readout{min-height:52px!important;border-radius:12px!important}
+  html body .app-header .hdr-tools{gap:8px!important}
+}
+@media (prefers-reduced-motion:reduce){
+  html body .app-header .btn-share{transition:none!important}
 }
 </style>
