@@ -3481,6 +3481,9 @@ body{
 .header-social-and-lang{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex:0 0 auto;}
 @media(max-width:760px){.header-social-and-lang{gap:7px;max-width:100%;}}
 
-/* Keep the social shortcuts inside the main header brand row. */
-.app-header .header-left{min-width:0;}
-.app-header .header-left .header-social-links{margin-left:auto;flex:0 0 auto;align-self:center;}
+
+
+/* Social icons sit directly beside the language selector. */
+.app-header .header-social-and-lang{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-end!important;gap:10px!important;flex-wrap:nowrap!important;min-width:0!important;}
+.app-header .header-social-and-lang .header-social-links{display:flex!important;align-items:center!important;flex:0 0 auto!important;margin:0!important;}
+@media(max-width:760px){.app-header .header-social-and-lang{gap:7px!important;max-width:100%!important;}}
