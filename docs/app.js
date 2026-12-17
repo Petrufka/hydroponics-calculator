@@ -683,6 +683,8 @@ function openFertFormModal(editName) {
     const overlay = document.getElementById('fertCatalogModalOverlay');
     if (!overlay) return;
     const card = overlay.querySelector('.modal-card');
+    // Anchor the close control to the form card, not to the browser viewport.
+    card.style.position = 'relative';
     const db = getCustomFertilizersDB();
     const cur = (editName && db[editName]) ? db[editName] : {};
     const val = k => (cur[k] > 0 ? +Number(cur[k]).toFixed(4) : '');
