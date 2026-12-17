@@ -813,6 +813,46 @@ function openFertCatalogModal(rowTr) {
             </div>
         </div>
     `;
+    // Build the catalog close control after the modal markup is parsed.
+    // This avoids inherited button styles and template/CSS layout collisions.
+    const catalogCard = overlay.querySelector('.modal-card');
+    const catalogTitle = catalogCard && catalogCard.querySelector('h3.modal-title');
+    if (catalogCard && catalogTitle) {
+        const titleRow = document.createElement('div');
+        titleRow.style.setProperty('display', 'flex', 'important');
+        titleRow.style.setProperty('align-items', 'center', 'important');
+        titleRow.style.setProperty('justify-content', 'space-between', 'important');
+        titleRow.style.setProperty('gap', '12px', 'important');
+        titleRow.style.setProperty('width', '100%', 'important');
+        titleRow.style.setProperty('margin', '0 0 8px', 'important');
+        catalogTitle.style.setProperty('margin', '0', 'important');
+        catalogTitle.style.setProperty('flex', '1 1 auto', 'important');
+        catalogTitle.style.setProperty('min-width', '0', 'important');
+        catalogTitle.parentNode.insertBefore(titleRow, catalogTitle);
+        titleRow.appendChild(catalogTitle);
+
+        const closeButton = document.createElement('button');
+        closeButton.type = 'button';
+        closeButton.textContent = '×';
+        closeButton.setAttribute('aria-label', t('btnCancel'));
+        closeButton.title = t('btnCancel');
+        closeButton.addEventListener('click', () => overlay.remove());
+        const closeStyles = {
+            all: 'unset', boxSizing: 'border-box', flex: '0 0 42px',
+            width: '42px', height: '42px', minWidth: '42px',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            border: '2px solid #1d7650', borderRadius: '10px',
+            background: '#e8f5ed', color: '#174d35',
+            fontFamily: 'Arial, sans-serif', fontSize: '30px',
+            fontWeight: '700', lineHeight: '1', textAlign: 'center',
+            cursor: 'pointer', opacity: '1', visibility: 'visible'
+        };
+        Object.entries(closeStyles).forEach(([key, value]) => closeButton.style.setProperty(
+            key.replace(/[A-Z]/g, m => '-' + m.toLowerCase()), value, 'important'
+        ));
+        titleRow.appendChild(closeButton);
+    }
+
     document.body.appendChild(overlay);
     window._activeFertRow = rowTr;
     void overlay.offsetWidth;
