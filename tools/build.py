@@ -177,6 +177,7 @@ def build_page(src_html, lang, d, args, rel_root):
         rel_root, '' if l == 'uk' else l + '/', l, ' aria-current="page"' if l == lang else '', NAMES[l]) for l in LANGS)
     out = (out.replace('{{ROOT}}', rel_root).replace('{{HREFLANG}}', hreflang)
               .replace('{{LANG_BOOT}}', boot).replace('{{LANG_LINKS}}', nav)
+              .replace('{{APP_BUILD}}', APP['build'])
               .replace('{{APP_VERSION}}', ('%s · %s' % (APP['version'], APP['date'])) if APP['date'] else APP['version']))
     return out
 
