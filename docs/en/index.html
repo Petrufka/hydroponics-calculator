@@ -1616,6 +1616,7 @@ html body .app-header #langDropdown{
 <button class="btn-action btn-secondary" data-i18n="btnAddFert" onclick="addFertilizerRow()">+ Add Fertilizer</button>
 <button class="btn-action btn-secondary" data-i18n="btnMyBase" onclick="openFertCatalogModal(null)">📚 Fertilizer database</button>
 <button class="btn-action" data-i18n="btnAutoFit" data-tip="tipAutoFit" onclick="autoFitNorms()">✨ Auto-fit rates</button>
+<button class="btn-copy" id="undoAutoFitBtn" onclick="undoAutoFitNorms()" type="button" style="display:none">↶ Undo auto-fit</button>
 <p class="hint" data-i18n="hintEc">«EC, mS/cm per 1 g/L» coefficients are approximate. For precise calculation, dissolve 1g of fertilizer in 1L of water and measure EC increase with a conductivity meter (minus background EC). Values in this column are always in mS/cm, whatever unit is selected at the top.</p>
 </div>
 <details class="ph-adv calib">
