@@ -792,7 +792,10 @@ function openFertCatalogModal(rowTr) {
 
     overlay.innerHTML = `
         <div class="modal-card" style="max-width: 540px; max-height: 85vh; overflow-y: auto;">
-            <h3 class="modal-title">${t('btnSelectFert')}</h3>
+            <div class="cf-modal-head" style="display:flex!important; align-items:center!important; justify-content:space-between!important; gap:12px!important; width:100%!important; margin:0 0 8px!important;">
+                <h3 class="modal-title" style="flex:1 1 auto!important; min-width:0!important; margin:0!important;">${t('btnSelectFert')}</h3>
+                <button type="button" aria-label="${t('btnCancel')}" title="${t('btnCancel')}" onclick="document.getElementById('fertCatalogModalOverlay').remove()" style="position:static!important; flex:0 0 40px!important; display:flex!important; align-items:center!important; justify-content:center!important; width:40px!important; height:40px!important; min-width:40px!important; padding:0!important; margin:0!important; border:1px solid #c7d2ca!important; border-radius:10px!important; background:#fff!important; color:#26382d!important; font-size:28px!important; font-weight:400!important; line-height:1!important; cursor:pointer!important;">×</button>
+            </div>
             <p class="modal-desc">${t('catalogDesc')}</p>
 
             <div class="fert-addbar">
