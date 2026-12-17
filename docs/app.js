@@ -694,7 +694,6 @@ function openFertFormModal(editName) {
     card.innerHTML = `
         <div class="cf-modal-head" style="position:relative; display:block; min-height:40px; margin:0 0 14px; padding:4px 48px 0 0;">
             <h3 class="modal-title" style="margin:0; line-height:1.5;">${editName ? t('editOwnFertTitle') : t('addOwnFertTitle')}</h3>
-            <button type="button" class="cf-modal-close" aria-label="${t('btnCancel')}" title="${t('btnCancel')}" onclick="document.getElementById('fertCatalogModalOverlay').remove()" style="position:absolute!important; top:0!important; right:0!important; display:flex!important; align-items:center!important; justify-content:center!important; z-index:5!important; width:40px!important; height:40px!important; min-width:40px!important; min-height:40px!important; padding:0!important; margin:0!important; border:1px solid #c7d2ca!important; border-radius:10px!important; background:#ffffff!important; color:#26382d!important; font-size:28px!important; font-weight:400!important; line-height:1!important; box-shadow:0 1px 4px rgba(0,0,0,.12)!important; cursor:pointer!important;">×</button>
         </div>
         <div class="cf-name">
             <label for="cfName">${t('cfName')}</label>
@@ -710,6 +709,16 @@ function openFertFormModal(editName) {
             <button type="button" class="btn-copy" onclick="openFertCatalogModal(window._activeFertRow)">${t('cfBack')}</button>
             <button type="button" class="btn-action" onclick="saveFertForm('${editName ? encodeURIComponent(editName) : ''}')">${t('cfSave')}</button>
         </div>`;
+    // Add the close control directly to the Add Fertilizer modal card.
+    const closeButton = document.createElement('button');
+    closeButton.type = 'button';
+    closeButton.className = 'cf-modal-close';
+    closeButton.textContent = '×';
+    closeButton.setAttribute('aria-label', t('btnCancel'));
+    closeButton.title = t('btnCancel');
+    closeButton.style.cssText = 'position:absolute!important;top:12px!important;right:12px!important;z-index:20!important;display:flex!important;align-items:center!important;justify-content:center!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;padding:0!important;margin:0!important;border:1px solid #c7d2ca!important;border-radius:10px!important;background:#fff!important;color:#26382d!important;font-size:28px!important;font-weight:400!important;line-height:1!important;box-shadow:0 1px 4px rgba(0,0,0,.12)!important;cursor:pointer!important;';
+    closeButton.addEventListener('click', () => overlay.remove());
+    card.appendChild(closeButton);
     card.scrollTop = 0;
     setTimeout(() => { const n = document.getElementById('cfName'); if (n && !editName) n.focus(); }, 60);
 }
