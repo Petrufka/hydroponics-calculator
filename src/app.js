@@ -2326,7 +2326,7 @@ function importSharedHash() {
 }
 
 function isPreviewHost() {
-    return location.hostname === 'raw.githack.com';
+    return location.hostname === 'raw.githack.com' || location.hostname.endsWith('.raw.githack.com');
 }
 
 function registerServiceWorker() {
@@ -2759,6 +2759,8 @@ function renderUpdateBanner(focusNow) {
 }
 
 function showUpdateBanner(latest) {
+    // Never display production update UI on temporary preview hosts.
+    if (isPreviewHost()) { hideUpdateBanner(); return; }
     updateLatest = latest; bannerMsg = null; updateBusy = false;
     renderUpdateBanner(true);
 }
@@ -2777,7 +2779,10 @@ async function installUpdate() {
 }
 
 async function checkForNewVersion(force) {
-    if (!/^https?:$/.test(location.protocol) || !APP_VERSION) return null;
+    if (isPreviewHost() || !/^https?:$/.test(location.protocol) || !APP_VERSION) {
+        hideUpdateBanner();
+        return null;
+    }
     lastUpdateCheck = Date.now();
     try {
         const latest = await fetchLatestVersion();
