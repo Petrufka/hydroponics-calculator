@@ -1616,6 +1616,7 @@ html body .app-header #langDropdown{
 <button class="btn-action btn-secondary" data-i18n="btnAddFert" onclick="addFertilizerRow()">+ Añadir fertilizante</button>
 <button class="btn-action btn-secondary" data-i18n="btnMyBase" onclick="openFertCatalogModal(null)">📚 Base de fertilizantes</button>
 <button class="btn-action" data-i18n="btnAutoFit" data-tip="tipAutoFit" onclick="autoFitNorms()">✨ Autoajuste de dosis</button>
+<button class="btn-copy" id="undoAutoFitBtn" onclick="undoAutoFitNorms()" type="button" style="display:none">↶ Undo auto-fit</button>
 <p class="hint" data-i18n="hintEc">Los coeficientes «EC, mS/cm por 1 g/L» son aproximados. Para un cálculo preciso, disuelva 1 g de fertilizante en 1 L de agua y mida el aumento de EC con un conductímetro (menos el EC de fondo). Los valores de esta columna siempre están en mS/cm, sea cual sea la unidad elegida arriba.</p>
 </div>
 <details class="ph-adv calib">
