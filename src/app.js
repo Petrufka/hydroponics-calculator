@@ -157,28 +157,28 @@ const presetProfilesData = {
     start_general: {
         targetElements: { n: 9.0, no3: 7.5, nh4: 1.5, p: 2.5, k: 12.0, ca: 8.0, mg: 2.5, s: 5.0, fe: 0.12, mn: 0.02, b: 0.015, zn: 0.015, cu: 0.004, mo: 0.0015 },
         fertilizers: [
-            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.45, ecFactor: 0.95 },
-            { key: "kristalonBrown", n: 3, no3: 3, nh4: 0, p: 4.80, k: 31.55, ca: 0, mg: 2.4, s: 11, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, norm: 0.40, ecFactor: 0.90 },
-            { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.12, ecFactor: 0.85 },
-            { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.015, ecFactor: 0.30 }
+            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.95 },
+            { key: "kristalonBrown", n: 3, no3: 3, nh4: 0, p: 4.80, k: 31.55, ca: 0, mg: 2.4, s: 11, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.90 },
+            { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
+            { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.30 }
         ]
     },
     cucumber_start: {
         targetElements: { n: 11.0, no3: 9.0, nh4: 2.0, p: 3.0, k: 15.0, ca: 9.5, mg: 3.0, s: 6.5, fe: 0.15, mn: 0.025, b: 0.02, zn: 0.015, cu: 0.005, mo: 0.002 },
         fertilizers: [
-            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.54, ecFactor: 0.95 },
-            { key: "kristalonBrown", n: 3, no3: 3, nh4: 0, p: 4.80, k: 31.55, ca: 0, mg: 2.4, s: 11, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, norm: 0.51, ecFactor: 0.90 },
+            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.95 },
+            { key: "kristalonBrown", n: 3, no3: 3, nh4: 0, p: 4.80, k: 31.55, ca: 0, mg: 2.4, s: 11, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.90 },
             { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
-            { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.019, ecFactor: 0.30 }
+            { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.30 }
         ]
     },
     cucumber_fruit: {
         targetElements: { n: 12.4, no3: 11.4, nh4: 1.0, p: 2.9, k: 18.0, ca: 11.4, mg: 3.4, s: 7.0, fe: 0.15, mn: 0.025, b: 0.02, zn: 0.015, cu: 0.005, mo: 0.002 },
         fertilizers: [
-            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.63, ecFactor: 0.95 },
-            { key: "kristalonBrown", n: 3, no3: 3, nh4: 0, p: 4.80, k: 31.55, ca: 0, mg: 2.4, s: 11, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, norm: 0.65, ecFactor: 0.90 },
-            { key: "magnesiumNitrate", n: 11, no3: 11, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.5, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.12, ecFactor: 0.90 },
-            { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.017, ecFactor: 0.30 }
+            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.95 },
+            { key: "kristalonBrown", n: 3, no3: 3, nh4: 0, p: 4.80, k: 31.55, ca: 0, mg: 2.4, s: 11, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.90 },
+            { key: "magnesiumNitrate", n: 11, no3: 11, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.5, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.90 },
+            { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.30 }
         ]
     },
     tomato_start: { targetElements: { n: 10.5, no3: 8.5, nh4: 2.0, p: 3.2, k: 14.0, ca: 9.0, mg: 3.0, s: 6.5, fe: 0.15, mn: 0.025, b: 0.02, zn: 0.015, cu: 0.005, mo: 0.002 }, fertilizers: [] },
@@ -190,10 +190,10 @@ const presetProfilesData = {
     salad: { targetElements: { n: 9.0, no3: 8.0, nh4: 1.0, p: 2.0, k: 13.0, ca: 8.0, mg: 2.5, s: 5.5, fe: 0.10, mn: 0.015, b: 0.01, zn: 0.01, cu: 0.004, mo: 0.0015 }, fertilizers: [] },
     lemon: { targetElements: { n: 11.0, no3: 9.5, nh4: 1.5, p: 2.5, k: 16.0, ca: 10.0, mg: 3.0, s: 7.0, fe: 0.20, mn: 0.02, b: 0.015, zn: 0.015, cu: 0.005, mo: 0.002 }, fertilizers: [] },
     lemon_sub: { targetElements: { n: 9.0, no3: 8.5, nh4: 0.5, p: 2.0, k: 11.0, ca: 8.0, mg: 2.5, s: 4.0, fe: 0.15, mn: 0.02, b: 0.012, zn: 0.012, cu: 0.004, mo: 0.0015 }, fertilizers: [
-            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.408, ecFactor: 0.95 },
-            { key: "kristalonBrown", n: 3, no3: 3, nh4: 0, p: 4.80, k: 31.55, ca: 0, mg: 2.4, s: 11, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, norm: 0.382, ecFactor: 0.90 },
-            { key: "magnesiumNitrate", n: 11, no3: 11, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.5, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.161, ecFactor: 0.90 },
-            { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.021, ecFactor: 0.30 }
+            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.95 },
+            { key: "kristalonBrown", n: 3, no3: 3, nh4: 0, p: 4.80, k: 31.55, ca: 0, mg: 2.4, s: 11, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.90 },
+            { key: "magnesiumNitrate", n: 11, no3: 11, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.5, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.90 },
+            { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.30 }
         ] },
     lime_work: { targetElements: { n: 19.6, no3: 17.58, nh4: 2.02, p: 3.14, k: 17.93, ca: 15.2, mg: 3.94, s: 5.2, fe: 0.20, mn: 0.02, b: 0.015, zn: 0.015, cu: 0.005, mo: 0.002 }, fertilizers: [] },
     watermelon: { targetElements: { n: 13.5, no3: 12.0, nh4: 1.5, p: 3.5, k: 21.0, ca: 12.0, mg: 4.0, s: 8.5, fe: 0.15, mn: 0.025, b: 0.02, zn: 0.02, cu: 0.006, mo: 0.002 }, fertilizers: [] },
