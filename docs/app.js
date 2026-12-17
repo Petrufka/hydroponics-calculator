@@ -504,14 +504,14 @@ function applyPresetProfile() {
     setTargetElementsFromBase(profileObj.targetElements || {});
 
     presetSelect.dataset.prev = profileKey;
-    // Built-in nutrient profiles define target element concentrations only.
-    // Fertilizer rates (g/L) depend on the user's actual products, so do not
-    // silently replace the fertilizer table when selecting a built-in profile.
-    // User-saved profiles still restore their complete saved fertilizer table.
-    const ferts = profileKey.startsWith('custom_') ? (profileObj.fertilizers || []) : [];
-    if (profileKey.startsWith('custom_') && ferts.length) {
+    // Built-in profiles keep their fertilizer composition but never impose
+    // preset g/L doses. The user can enter their own rates or run auto-fit.
+    // User-saved profiles restore the exact fertilizer data they saved.
+    const isCustomProfile = profileKey.startsWith('custom_');
+    const ferts = profileObj.fertilizers || [];
+    if (ferts.length) {
         document.getElementById('fertilizersBody').innerHTML = '';
-        ferts.forEach(f => addFertilizerRow(f));
+        ferts.forEach(f => addFertilizerRow(isCustomProfile ? f : { ...f, norm: 0 }));
     }
 
     calculateAll();
