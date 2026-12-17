@@ -818,11 +818,11 @@ function openFertCatalogModal(rowTr) {
         const closeButton = document.createElement('button');
         closeButton.type = 'button';
         closeButton.className = 'catalog-modal-close';
-        closeButton.textContent = '×';
+        closeButton.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>';
         closeButton.setAttribute('aria-label', t('btnCancel'));
         closeButton.title = t('btnCancel');
         closeButton.addEventListener('click', () => overlay.remove());
-        closeButton.style.cssText = 'all:unset!important; box-sizing:border-box!important; display:flex!important; flex:0 0 30px!important; align-items:center!important; justify-content:center!important; width:30px!important; height:30px!important; min-width:30px!important; padding:0 0 3px!important; margin:0!important; border:0!important; border-radius:6px!important; background:transparent!important; color:#6b8173!important; font-family:Arial,sans-serif!important; font-size:27px!important; font-weight:200!important; line-height:1!important; text-align:center!important; cursor:pointer!important; opacity:1!important; visibility:visible!important;';
+        closeButton.style.cssText = 'all:unset!important; box-sizing:border-box!important; display:flex!important; flex:0 0 30px!important; align-items:center!important; justify-content:center!important; width:30px!important; height:30px!important; min-width:30px!important; padding:0!important; margin:0!important; border:0!important; border-radius:6px!important; background:transparent!important; color:#789083!important; cursor:pointer!important; opacity:1!important; visibility:visible!important;';
         catalogHead.appendChild(closeButton);
     }
     window._activeFertRow = rowTr;
