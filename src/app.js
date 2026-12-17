@@ -701,12 +701,6 @@ function openFertFormModal(editName) {
         <div class="cf-section">${t('cfMicro')}</div>
         <div class="cf-grid">${FERT_FORM_FIELDS.micro.map(field).join('')}</div>
         <label class="cf-check"><input type="checkbox" id="cfOxide"><span>${t('cfOxide')}</span></label>
-        <div class="cf-section">${t('cfExtra')}</div>
-        <div class="cf-grid cf-grid2">
-            <div><label for="cf_ec">${t('cfEc')}</label>
-                <input type="text" inputmode="decimal" autocomplete="off" id="cf_ec" placeholder="0.9" value="${val('ecFactor')}"></div>
-        </div>
-        <p class="cf-hint">${t('cfEcHint')}</p>
         <p class="cf-error" id="cfMsg" role="alert"></p>
         <div class="modal-buttons cf-actions">
             <button type="button" class="btn-copy" onclick="openFertCatalogModal(window._activeFertRow)">${t('cfBack')}</button>
@@ -747,10 +741,7 @@ function saveFertForm(encodedEditName) {
     if (macroSum > 100.5) return fail(t('cfErrSum', { sum: +macroSum.toFixed(1) }));
     if (!all.some(([k]) => d[k] > 0)) return fail(t('cfErrEmpty'));
 
-    const ecRaw = document.getElementById('cf_ec').value;
-    const ec = ecRaw.trim() === '' ? 0.9 : parseFormNumber(ecRaw);
-    if (!isFinite(ec) || ec < 0) return fail(t('cfErrNum', { f: 'EC' }));
-    d.ecFactor = ec; d.name = name;
+    d.name = name;
 
     const db = getCustomFertilizersDB();
     if (db[name] && name !== editName && !confirm(t('overwriteCustomFert', { name }))) return;
