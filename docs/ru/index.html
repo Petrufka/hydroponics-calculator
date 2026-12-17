@@ -1616,6 +1616,7 @@ html body .app-header #langDropdown{
 <button class="btn-action btn-secondary" data-i18n="btnAddFert" onclick="addFertilizerRow()">+ Добавить удобрение</button>
 <button class="btn-action btn-secondary" data-i18n="btnMyBase" onclick="openFertCatalogModal(null)">📚 База удобрений</button>
 <button class="btn-action" data-i18n="btnAutoFit" data-tip="tipAutoFit" onclick="autoFitNorms()">✨ Автоподбор норм</button>
+<button class="btn-copy" id="undoAutoFitBtn" onclick="undoAutoFitNorms()" type="button" style="display:none">↶ Undo auto-fit</button>
 <p class="hint" data-i18n="hintEc">Коэффициенты «EC, mS/cm на 1 г/л» ориентировочные. Для точного расчёта растворите 1 г удобрения в 1 л воды и измерьте прирост EC кондуктометром (за вычетом фонового EC воды). Значения в этом столбце всегда в mS/см, независимо от выбранной вверху единицы.</p>
 </div>
 <details class="ph-adv calib">
