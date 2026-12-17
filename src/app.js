@@ -691,7 +691,6 @@ function openFertFormModal(editName) {
     card.style.maxWidth = '560px';
     card.innerHTML = `
         <h3 class="modal-title">${editName ? t('editOwnFertTitle') : t('addOwnFertTitle')}</h3>
-        <p class="modal-desc">${t('addOwnFertDesc')}</p>
         <div class="cf-name">
             <label for="cfName">${t('cfName')}</label>
             <input type="text" id="cfName" maxlength="60" autocomplete="off" placeholder="${t('cfNamePh')}" value="${escapeHtml(editName || '')}">
