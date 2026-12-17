@@ -504,9 +504,12 @@ function applyPresetProfile() {
     setTargetElementsFromBase(profileObj.targetElements || {});
 
     presetSelect.dataset.prev = profileKey;
-    // A profile that defines only targets keeps the user's current fertilizer table.
-    const ferts = profileObj.fertilizers || [];
-    if (ferts.length) {
+    // Built-in nutrient profiles define target element concentrations only.
+    // Fertilizer rates (g/L) depend on the user's actual products, so do not
+    // silently replace the fertilizer table when selecting a built-in profile.
+    // User-saved profiles still restore their complete saved fertilizer table.
+    const ferts = profileKey.startsWith('custom_') ? (profileObj.fertilizers || []) : [];
+    if (profileKey.startsWith('custom_') && ferts.length) {
         document.getElementById('fertilizersBody').innerHTML = '';
         ferts.forEach(f => addFertilizerRow(f));
     }
@@ -1116,6 +1119,7 @@ function autoFitNorms() {
         };
         undoButton.textContent = labels[currentLang] || labels.en;
         undoButton.hidden = false;
+        undoButton.style.display = 'inline-flex';
     }
 
     // Fertilizers that supply none of the targeted elements keep their current rate.
@@ -1163,7 +1167,10 @@ function undoAutoFitNorms() {
     window.__autoFitWriting = false;
     window.__autoFitUndo = null;
     const button = document.getElementById('undoAutoFitBtn');
-    if (button) button.hidden = true;
+    if (button) {
+        button.hidden = true;
+        button.style.display = 'none';
+    }
     calculateAll();
 }
 
@@ -1172,7 +1179,10 @@ document.addEventListener('input', event => {
     if (event.target && event.target.matches('#fertilizersBody .norm-input')) {
         window.__autoFitUndo = null;
         const button = document.getElementById('undoAutoFitBtn');
-        if (button) button.hidden = true;
+        if (button) {
+            button.hidden = true;
+            button.style.display = 'none';
+        }
     }
 });
 
