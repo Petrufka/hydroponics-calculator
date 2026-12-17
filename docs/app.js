@@ -822,7 +822,7 @@ function openFertCatalogModal(rowTr) {
         closeButton.setAttribute('aria-label', t('btnCancel'));
         closeButton.title = t('btnCancel');
         closeButton.addEventListener('click', () => overlay.remove());
-        closeButton.style.cssText = 'display:flex!important; flex:0 0 42px!important; align-items:center!important; justify-content:center!important; width:42px!important; height:42px!important; min-width:42px!important; padding:0!important; margin:0!important; border:2px solid #1d7650!important; border-radius:10px!important; background:#e8f5ed!important; color:#174d35!important; font:700 30px/1 Arial,sans-serif!important; cursor:pointer!important; opacity:1!important; visibility:visible!important;';
+        closeButton.style.cssText = 'display:flex!important; flex:0 0 34px!important; align-items:center!important; justify-content:center!important; width:34px!important; height:34px!important; min-width:34px!important; padding:0 0 2px!important; margin:0!important; border:1px solid #9bb9a5!important; border-radius:50%!important; background:transparent!important; color:#527561!important; font:300 24px/1 Arial,sans-serif!important; cursor:pointer!important; opacity:1!important; visibility:visible!important; transition:background .15s ease,border-color .15s ease,color .15s ease;';
         catalogHead.appendChild(closeButton);
     }
     window._activeFertRow = rowTr;
