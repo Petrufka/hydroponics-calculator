@@ -25,23 +25,23 @@ const fertNames = {
 
 // Расширенная база удобрений (% содержание элементов)
 const FERTILIZERS_DATABASE = {
-    calciumNitrate: { nameKey: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19.0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.5, ecFactor: 0.95 },
-    yaraCalcinit: { nameKey: "yaraCalcinit", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 18.8, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.5, ecFactor: 0.95 },
-    potassiumNitrate: { nameKey: "potassiumNitrate", n: 13.5, no3: 13.5, nh4: 0, p: 0, k: 38.0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.3, ecFactor: 1.05 },
-    ammoniumNitrate: { nameKey: "ammoniumNitrate", n: 34.4, no3: 17.2, nh4: 17.2, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.2, ecFactor: 1.10 },
-    magnesiumNitrate: { nameKey: "magnesiumNitrate", n: 11.0, no3: 11.0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.5, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.2, ecFactor: 0.90 },
-    mkp: { nameKey: "mkp", n: 0, no3: 0, nh4: 0, p: 22.7, k: 28.2, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.15, ecFactor: 0.85 },
-    map: { nameKey: "map", n: 12.0, no3: 0, nh4: 12.0, p: 26.1, k: 0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.15, ecFactor: 0.90 },
-    magnesiumSulf: { nameKey: "magnesiumSulf", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13.0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.2, ecFactor: 0.85 },
-    potassiumSulf: { nameKey: "potassiumSulf", n: 0, no3: 0, nh4: 0, p: 0, k: 42.0, ca: 0, mg: 0, s: 18.0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.2, ecFactor: 0.95 },
-    superphosphate: { nameKey: "superphosphate", n: 0, no3: 0, nh4: 0, p: 8.5, k: 0, ca: 14.0, mg: 0, s: 12.0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.3, ecFactor: 0.60 },
-    urea: { nameKey: "urea", n: 46.2, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.1, ecFactor: 0.20 },
-    kristalonBrown: { nameKey: "kristalonBrown", n: 3.0, no3: 3.0, nh4: 0, p: 4.8, k: 31.6, ca: 0, mg: 2.4, s: 11.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, norm: 0.4, ecFactor: 0.90 },
-    kristalonRed: { nameKey: "kristalonRed", n: 12.0, no3: 10.1, nh4: 1.9, p: 5.2, k: 29.9, ca: 0, mg: 0.6, s: 1.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, norm: 0.4, ecFactor: 0.90 },
-    kristalonYellow: { nameKey: "kristalonYellow", n: 13.0, no3: 4.4, nh4: 8.6, p: 17.5, k: 10.8, ca: 0, mg: 0, s: 0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, norm: 0.3, ecFactor: 0.85 },
-    kristalonWhite: { nameKey: "kristalonWhite", n: 15.0, no3: 11.3, nh4: 3.7, p: 2.2, k: 24.9, ca: 0, mg: 1.8, s: 2.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, norm: 0.4, ecFactor: 0.90 },
-    kristalonSpecial: { nameKey: "kristalonSpecial", n: 18.0, no3: 4.9, nh4: 3.3, p: 7.9, k: 14.9, ca: 0, mg: 1.8, s: 2.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, norm: 0.4, ecFactor: 0.90 },
-    ironChelate: { nameKey: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6.0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.01, ecFactor: 0.30 }
+    calciumNitrate: { nameKey: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19.0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.95 },
+    yaraCalcinit: { nameKey: "yaraCalcinit", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 18.8, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.95 },
+    potassiumNitrate: { nameKey: "potassiumNitrate", n: 13.5, no3: 13.5, nh4: 0, p: 0, k: 38.0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.05 },
+    ammoniumNitrate: { nameKey: "ammoniumNitrate", n: 34.4, no3: 17.2, nh4: 17.2, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.10 },
+    magnesiumNitrate: { nameKey: "magnesiumNitrate", n: 11.0, no3: 11.0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.5, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.90 },
+    mkp: { nameKey: "mkp", n: 0, no3: 0, nh4: 0, p: 22.7, k: 28.2, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
+    map: { nameKey: "map", n: 12.0, no3: 0, nh4: 12.0, p: 26.1, k: 0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.90 },
+    magnesiumSulf: { nameKey: "magnesiumSulf", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13.0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
+    potassiumSulf: { nameKey: "potassiumSulf", n: 0, no3: 0, nh4: 0, p: 0, k: 42.0, ca: 0, mg: 0, s: 18.0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.95 },
+    superphosphate: { nameKey: "superphosphate", n: 0, no3: 0, nh4: 0, p: 8.5, k: 0, ca: 14.0, mg: 0, s: 12.0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.60 },
+    urea: { nameKey: "urea", n: 46.2, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.20 },
+    kristalonBrown: { nameKey: "kristalonBrown", n: 3.0, no3: 3.0, nh4: 0, p: 4.8, k: 31.6, ca: 0, mg: 2.4, s: 11.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.90 },
+    kristalonRed: { nameKey: "kristalonRed", n: 12.0, no3: 10.1, nh4: 1.9, p: 5.2, k: 29.9, ca: 0, mg: 0.6, s: 1.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.90 },
+    kristalonYellow: { nameKey: "kristalonYellow", n: 13.0, no3: 4.4, nh4: 8.6, p: 17.5, k: 10.8, ca: 0, mg: 0, s: 0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.85 },
+    kristalonWhite: { nameKey: "kristalonWhite", n: 15.0, no3: 11.3, nh4: 3.7, p: 2.2, k: 24.9, ca: 0, mg: 1.8, s: 2.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.90 },
+    kristalonSpecial: { nameKey: "kristalonSpecial", n: 18.0, no3: 4.9, nh4: 3.3, p: 7.9, k: 14.9, ca: 0, mg: 1.8, s: 2.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.90 },
+    ironChelate: { nameKey: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6.0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.30 }
 };
 
 let currentLang = 'uk';
@@ -168,7 +168,7 @@ const presetProfilesData = {
         fertilizers: [
             { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.54, ecFactor: 0.95 },
             { key: "kristalonBrown", n: 3, no3: 3, nh4: 0, p: 4.80, k: 31.55, ca: 0, mg: 2.4, s: 11, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, norm: 0.51, ecFactor: 0.90 },
-            { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.15, ecFactor: 0.85 },
+            { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
             { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.019, ecFactor: 0.30 }
         ]
     },
@@ -615,7 +615,6 @@ function setCustomFertilizersDB(db) {
 function readFertilizerFromRow(row) {
     return {
         name: row.querySelector('.input-name').value.trim(),
-        norm: parseVal(row.querySelector('.norm-input').value),
         ecFactor: parseVal(row.querySelector('.ec-factor-input').value),
         n: parseVal(row.querySelector('.val-n').value),
         no3: parseVal(row.querySelector('.val-no3').value),
@@ -704,8 +703,6 @@ function openFertFormModal(editName) {
         <label class="cf-check"><input type="checkbox" id="cfOxide"><span>${t('cfOxide')}</span></label>
         <div class="cf-section">${t('cfExtra')}</div>
         <div class="cf-grid cf-grid2">
-            <div><label for="cf_norm">${t('cfNorm')}</label>
-                <input type="text" inputmode="decimal" autocomplete="off" id="cf_norm" placeholder="0" value="${val('norm')}"></div>
             <div><label for="cf_ec">${t('cfEc')}</label>
                 <input type="text" inputmode="decimal" autocomplete="off" id="cf_ec" placeholder="0.9" value="${val('ecFactor')}"></div>
         </div>
@@ -750,11 +747,10 @@ function saveFertForm(encodedEditName) {
     if (macroSum > 100.5) return fail(t('cfErrSum', { sum: +macroSum.toFixed(1) }));
     if (!all.some(([k]) => d[k] > 0)) return fail(t('cfErrEmpty'));
 
-    const normRaw = document.getElementById('cf_norm').value, ecRaw = document.getElementById('cf_ec').value;
-    const norm = parseFormNumber(normRaw);
+    const ecRaw = document.getElementById('cf_ec').value;
     const ec = ecRaw.trim() === '' ? 0.9 : parseFormNumber(ecRaw);
-    if (!isFinite(norm) || norm < 0 || !isFinite(ec) || ec < 0) return fail(t('cfErrNum', { f: t('cfNorm') + ' / EC' }));
-    d.norm = norm; d.ecFactor = ec; d.name = name;
+    if (!isFinite(ec) || ec < 0) return fail(t('cfErrNum', { f: 'EC' }));
+    d.ecFactor = ec; d.name = name;
 
     const db = getCustomFertilizersDB();
     if (db[name] && name !== editName && !confirm(t('overwriteCustomFert', { name }))) return;
@@ -836,7 +832,7 @@ function applyFertilizerDataToRow(row, data, displayName, fertKey = '') {
         nameInput.removeAttribute('data-fert-key');
     }
 
-    row.querySelector('.norm-input').value = data.norm ?? 0;
+    row.querySelector('.norm-input').value = 0;
     row.querySelector('.ec-factor-input').value = data.ecFactor ?? 0;
     row.querySelector('.val-n').value = data.n ?? 0;
     row.querySelector('.val-no3').value = data.no3 ?? 0;
