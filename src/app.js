@@ -690,7 +690,10 @@ function openFertFormModal(editName) {
         `<input type="text" inputmode="decimal" autocomplete="off" id="cf_${k}" placeholder="0" value="${val(k)}"></div>`;
     card.style.maxWidth = '560px';
     card.innerHTML = `
-        <h3 class="modal-title">${editName ? t('editOwnFertTitle') : t('addOwnFertTitle')}</h3>
+        <div class="cf-modal-head" style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px;">
+            <h3 class="modal-title" style="margin:0;">${editName ? t('editOwnFertTitle') : t('addOwnFertTitle')}</h3>
+            <button type="button" class="cf-modal-close" aria-label="${t('btnCancel')}" title="${t('btnCancel')}" onclick="document.getElementById('fertCatalogModalOverlay').classList.remove('active')" style="flex:0 0 36px; width:36px; height:36px; min-height:36px; padding:0; border:1px solid var(--line); border-radius:10px; background:var(--surface, #fff); color:var(--ink); font-size:25px; line-height:1; cursor:pointer;">&times;</button>
+        </div>
         <div class="cf-name">
             <label for="cfName">${t('cfName')}</label>
             <input type="text" id="cfName" maxlength="60" autocomplete="off" placeholder="${t('cfNamePh')}" value="${escapeHtml(editName || '')}">
