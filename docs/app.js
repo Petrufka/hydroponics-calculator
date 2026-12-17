@@ -683,8 +683,6 @@ function openFertFormModal(editName) {
     const overlay = document.getElementById('fertCatalogModalOverlay');
     if (!overlay) return;
     const card = overlay.querySelector('.modal-card');
-    // Anchor the close control to the form card, not to the browser viewport.
-    card.style.position = 'relative';
     const db = getCustomFertilizersDB();
     const cur = (editName && db[editName]) ? db[editName] : {};
     const val = k => (cur[k] > 0 ? +Number(cur[k]).toFixed(4) : '');
@@ -692,9 +690,9 @@ function openFertFormModal(editName) {
         `<input type="text" inputmode="decimal" autocomplete="off" id="cf_${k}" placeholder="0" value="${val(k)}"></div>`;
     card.style.maxWidth = '560px';
     card.innerHTML = `
-        <div class="cf-modal-head" style="position:relative!important; display:block!important; min-height:48px!important; margin:0 0 14px!important; padding:4px 54px 0 0!important;">
-            <h3 class="modal-title" style="margin:0!important; line-height:1.5!important;">${editName ? t('editOwnFertTitle') : t('addOwnFertTitle')}</h3>
-            <button type="button" aria-label="${t('btnCancel')}" title="${t('btnCancel')}" onclick="document.getElementById('fertCatalogModalOverlay').remove()" style="position:absolute!important; top:0!important; right:0!important; display:flex!important; align-items:center!important; justify-content:center!important; width:40px!important; height:40px!important; min-width:40px!important; padding:0!important; margin:0!important; border:1px solid #c7d2ca!important; border-radius:10px!important; background:#fff!important; color:#26382d!important; font-size:28px!important; font-weight:400!important; line-height:1!important; cursor:pointer!important; z-index:10002!important; opacity:1!important; visibility:visible!important;">×</button>
+        <div class="cf-modal-head" style="display:flex!important; align-items:center!important; justify-content:space-between!important; gap:12px!important; width:100%!important; min-height:48px!important; margin:0 0 14px!important; padding:0!important;">
+            <h3 class="modal-title" style="flex:1 1 auto!important; min-width:0!important; margin:0!important; line-height:1.35!important;">${editName ? t('editOwnFertTitle') : t('addOwnFertTitle')}</h3>
+            <button type="button" aria-label="${t('btnCancel')}" title="${t('btnCancel')}" onclick="document.getElementById('fertCatalogModalOverlay').remove()" style="position:static!important; flex:0 0 40px!important; display:flex!important; align-items:center!important; justify-content:center!important; width:40px!important; height:40px!important; min-width:40px!important; padding:0!important; margin:0!important; border:1px solid #c7d2ca!important; border-radius:10px!important; background:#fff!important; color:#26382d!important; font-size:28px!important; font-weight:400!important; line-height:1!important; cursor:pointer!important; z-index:10002!important; opacity:1!important; visibility:visible!important;">×</button>
         </div>
         <div class="cf-name">
             <label for="cfName">${t('cfName')}</label>
