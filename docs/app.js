@@ -1102,11 +1102,9 @@ function autoFitNorms() {
         return show(excess.length ? t('autoFitExcess', { list: excess.join('; ') }) : t('autoFitNoTargets'));
     }
 
-    // Keep a one-step undo snapshot before changing any fertilizer rates.
-    window.__autoFitUndo = [...rowsEl].map(row => ({
-        row,
-        value: row.querySelector('.norm-input').value
-    }));
+    // Save the original rates as plain values, not DOM row references.
+    // This remains usable even if the table rows are rebuilt before Undo is clicked.
+    window.__autoFitUndo = [...rowsEl].map(row => row.querySelector('.norm-input').value);
     const undoButton = document.getElementById('undoAutoFitBtn');
     if (undoButton) {
         const labels = {
@@ -1119,7 +1117,7 @@ function autoFitNorms() {
         };
         undoButton.textContent = labels[currentLang] || labels.en;
         undoButton.hidden = false;
-        undoButton.style.display = 'inline-flex';
+        undoButton.style.setProperty('display', 'inline-flex', 'important');
     }
 
     // Fertilizers that supply none of the targeted elements keep their current rate.
@@ -1156,20 +1154,19 @@ function autoFitNorms() {
 
 function undoAutoFitNorms() {
     const snapshot = window.__autoFitUndo;
-    if (!snapshot || !snapshot.length) return;
+    if (!Array.isArray(snapshot) || !snapshot.length) return;
+    const currentRows = document.querySelectorAll('#fertilizersBody tr');
     window.__autoFitWriting = true;
-    snapshot.forEach(item => {
-        if (item.row && item.row.isConnected) {
-            const input = item.row.querySelector('.norm-input');
-            if (input) input.value = item.value;
-        }
+    currentRows.forEach((row, index) => {
+        const input = row.querySelector('.norm-input');
+        if (input && index < snapshot.length) input.value = snapshot[index];
     });
     window.__autoFitWriting = false;
     window.__autoFitUndo = null;
     const button = document.getElementById('undoAutoFitBtn');
     if (button) {
         button.hidden = true;
-        button.style.display = 'none';
+        button.style.setProperty('display', 'none', 'important');
     }
     calculateAll();
 }
