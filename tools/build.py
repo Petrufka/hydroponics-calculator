@@ -281,7 +281,15 @@ self.addEventListener('activate', e => e.waitUntil((async () => {
 self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
-  if (new URL(r.url).pathname.endsWith('/version.json')) return;
+  const requestPath = new URL(r.url).pathname;
+  if (requestPath.endsWith('/version.json')) return;
+  // Always load the application script from the current deployment.
+  // The approved offline cache may contain an older app.js and must not
+  // override a freshly deployed form or calculation fix.
+  if (requestPath.endsWith('/app.js')) {
+    e.respondWith(fetch(new Request(r, { cache: 'no-store' })));
+    return;
+  }
 
   e.respondWith((async () => {
     const approved = await getApproved();
