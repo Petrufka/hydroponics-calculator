@@ -25,23 +25,23 @@ const fertNames = {
 
 // Расширенная база удобрений (% содержание элементов)
 const FERTILIZERS_DATABASE = {
-    calciumNitrate: { nameKey: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19.0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.5, ecFactor: 0.95 },
-    yaraCalcinit: { nameKey: "yaraCalcinit", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 18.8, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.5, ecFactor: 0.95 },
-    potassiumNitrate: { nameKey: "potassiumNitrate", n: 13.5, no3: 13.5, nh4: 0, p: 0, k: 38.0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.3, ecFactor: 1.05 },
-    ammoniumNitrate: { nameKey: "ammoniumNitrate", n: 34.4, no3: 17.2, nh4: 17.2, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.2, ecFactor: 1.10 },
-    magnesiumNitrate: { nameKey: "magnesiumNitrate", n: 11.0, no3: 11.0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.5, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.2, ecFactor: 0.90 },
-    mkp: { nameKey: "mkp", n: 0, no3: 0, nh4: 0, p: 22.7, k: 28.2, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.15, ecFactor: 0.85 },
-    map: { nameKey: "map", n: 12.0, no3: 0, nh4: 12.0, p: 26.1, k: 0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.15, ecFactor: 0.90 },
-    magnesiumSulf: { nameKey: "magnesiumSulf", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13.0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.2, ecFactor: 0.85 },
-    potassiumSulf: { nameKey: "potassiumSulf", n: 0, no3: 0, nh4: 0, p: 0, k: 42.0, ca: 0, mg: 0, s: 18.0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.2, ecFactor: 0.95 },
-    superphosphate: { nameKey: "superphosphate", n: 0, no3: 0, nh4: 0, p: 8.5, k: 0, ca: 14.0, mg: 0, s: 12.0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.3, ecFactor: 0.60 },
-    urea: { nameKey: "urea", n: 46.2, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.1, ecFactor: 0.20 },
-    kristalonBrown: { nameKey: "kristalonBrown", n: 3.0, no3: 3.0, nh4: 0, p: 4.8, k: 31.6, ca: 0, mg: 2.4, s: 11.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, norm: 0.4, ecFactor: 0.90 },
-    kristalonRed: { nameKey: "kristalonRed", n: 12.0, no3: 10.1, nh4: 1.9, p: 5.2, k: 29.9, ca: 0, mg: 0.6, s: 1.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, norm: 0.4, ecFactor: 0.90 },
-    kristalonYellow: { nameKey: "kristalonYellow", n: 13.0, no3: 4.4, nh4: 8.6, p: 17.5, k: 10.8, ca: 0, mg: 0, s: 0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, norm: 0.3, ecFactor: 0.85 },
-    kristalonWhite: { nameKey: "kristalonWhite", n: 15.0, no3: 11.3, nh4: 3.7, p: 2.2, k: 24.9, ca: 0, mg: 1.8, s: 2.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, norm: 0.4, ecFactor: 0.90 },
-    kristalonSpecial: { nameKey: "kristalonSpecial", n: 18.0, no3: 4.9, nh4: 3.3, p: 7.9, k: 14.9, ca: 0, mg: 1.8, s: 2.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, norm: 0.4, ecFactor: 0.90 },
-    ironChelate: { nameKey: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6.0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.01, ecFactor: 0.30 }
+    calciumNitrate: { nameKey: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19.0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.95 },
+    yaraCalcinit: { nameKey: "yaraCalcinit", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 18.8, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.95 },
+    potassiumNitrate: { nameKey: "potassiumNitrate", n: 13.5, no3: 13.5, nh4: 0, p: 0, k: 38.0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.05 },
+    ammoniumNitrate: { nameKey: "ammoniumNitrate", n: 34.4, no3: 17.2, nh4: 17.2, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.10 },
+    magnesiumNitrate: { nameKey: "magnesiumNitrate", n: 11.0, no3: 11.0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.5, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.90 },
+    mkp: { nameKey: "mkp", n: 0, no3: 0, nh4: 0, p: 22.7, k: 28.2, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
+    map: { nameKey: "map", n: 12.0, no3: 0, nh4: 12.0, p: 26.1, k: 0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.90 },
+    magnesiumSulf: { nameKey: "magnesiumSulf", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13.0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
+    potassiumSulf: { nameKey: "potassiumSulf", n: 0, no3: 0, nh4: 0, p: 0, k: 42.0, ca: 0, mg: 0, s: 18.0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.95 },
+    superphosphate: { nameKey: "superphosphate", n: 0, no3: 0, nh4: 0, p: 8.5, k: 0, ca: 14.0, mg: 0, s: 12.0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.60 },
+    urea: { nameKey: "urea", n: 46.2, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.20 },
+    kristalonBrown: { nameKey: "kristalonBrown", n: 3.0, no3: 3.0, nh4: 0, p: 4.8, k: 31.6, ca: 0, mg: 2.4, s: 11.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.90 },
+    kristalonRed: { nameKey: "kristalonRed", n: 12.0, no3: 10.1, nh4: 1.9, p: 5.2, k: 29.9, ca: 0, mg: 0.6, s: 1.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.90 },
+    kristalonYellow: { nameKey: "kristalonYellow", n: 13.0, no3: 4.4, nh4: 8.6, p: 17.5, k: 10.8, ca: 0, mg: 0, s: 0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.85 },
+    kristalonWhite: { nameKey: "kristalonWhite", n: 15.0, no3: 11.3, nh4: 3.7, p: 2.2, k: 24.9, ca: 0, mg: 1.8, s: 2.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.90 },
+    kristalonSpecial: { nameKey: "kristalonSpecial", n: 18.0, no3: 4.9, nh4: 3.3, p: 7.9, k: 14.9, ca: 0, mg: 1.8, s: 2.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.90 },
+    ironChelate: { nameKey: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6.0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.30 }
 };
 
 let currentLang = 'uk';
@@ -157,28 +157,28 @@ const presetProfilesData = {
     start_general: {
         targetElements: { n: 9.0, no3: 7.5, nh4: 1.5, p: 2.5, k: 12.0, ca: 8.0, mg: 2.5, s: 5.0, fe: 0.12, mn: 0.02, b: 0.015, zn: 0.015, cu: 0.004, mo: 0.0015 },
         fertilizers: [
-            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.45, ecFactor: 0.95 },
-            { key: "kristalonBrown", n: 3, no3: 3, nh4: 0, p: 4.80, k: 31.55, ca: 0, mg: 2.4, s: 11, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, norm: 0.40, ecFactor: 0.90 },
-            { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.12, ecFactor: 0.85 },
-            { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.015, ecFactor: 0.30 }
+            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.95 },
+            { key: "kristalonBrown", n: 3, no3: 3, nh4: 0, p: 4.80, k: 31.55, ca: 0, mg: 2.4, s: 11, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.90 },
+            { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
+            { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.30 }
         ]
     },
     cucumber_start: {
         targetElements: { n: 11.0, no3: 9.0, nh4: 2.0, p: 3.0, k: 15.0, ca: 9.5, mg: 3.0, s: 6.5, fe: 0.15, mn: 0.025, b: 0.02, zn: 0.015, cu: 0.005, mo: 0.002 },
         fertilizers: [
-            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.54, ecFactor: 0.95 },
-            { key: "kristalonBrown", n: 3, no3: 3, nh4: 0, p: 4.80, k: 31.55, ca: 0, mg: 2.4, s: 11, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, norm: 0.51, ecFactor: 0.90 },
-            { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.15, ecFactor: 0.85 },
-            { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.019, ecFactor: 0.30 }
+            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.95 },
+            { key: "kristalonBrown", n: 3, no3: 3, nh4: 0, p: 4.80, k: 31.55, ca: 0, mg: 2.4, s: 11, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.90 },
+            { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
+            { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.30 }
         ]
     },
     cucumber_fruit: {
         targetElements: { n: 12.4, no3: 11.4, nh4: 1.0, p: 2.9, k: 18.0, ca: 11.4, mg: 3.4, s: 7.0, fe: 0.15, mn: 0.025, b: 0.02, zn: 0.015, cu: 0.005, mo: 0.002 },
         fertilizers: [
-            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.63, ecFactor: 0.95 },
-            { key: "kristalonBrown", n: 3, no3: 3, nh4: 0, p: 4.80, k: 31.55, ca: 0, mg: 2.4, s: 11, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, norm: 0.65, ecFactor: 0.90 },
-            { key: "magnesiumNitrate", n: 11, no3: 11, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.5, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.12, ecFactor: 0.90 },
-            { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.017, ecFactor: 0.30 }
+            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.95 },
+            { key: "kristalonBrown", n: 3, no3: 3, nh4: 0, p: 4.80, k: 31.55, ca: 0, mg: 2.4, s: 11, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.90 },
+            { key: "magnesiumNitrate", n: 11, no3: 11, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.5, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.90 },
+            { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.30 }
         ]
     },
     tomato_start: { targetElements: { n: 10.5, no3: 8.5, nh4: 2.0, p: 3.2, k: 14.0, ca: 9.0, mg: 3.0, s: 6.5, fe: 0.15, mn: 0.025, b: 0.02, zn: 0.015, cu: 0.005, mo: 0.002 }, fertilizers: [] },
@@ -190,10 +190,10 @@ const presetProfilesData = {
     salad: { targetElements: { n: 9.0, no3: 8.0, nh4: 1.0, p: 2.0, k: 13.0, ca: 8.0, mg: 2.5, s: 5.5, fe: 0.10, mn: 0.015, b: 0.01, zn: 0.01, cu: 0.004, mo: 0.0015 }, fertilizers: [] },
     lemon: { targetElements: { n: 11.0, no3: 9.5, nh4: 1.5, p: 2.5, k: 16.0, ca: 10.0, mg: 3.0, s: 7.0, fe: 0.20, mn: 0.02, b: 0.015, zn: 0.015, cu: 0.005, mo: 0.002 }, fertilizers: [] },
     lemon_sub: { targetElements: { n: 9.0, no3: 8.5, nh4: 0.5, p: 2.0, k: 11.0, ca: 8.0, mg: 2.5, s: 4.0, fe: 0.15, mn: 0.02, b: 0.012, zn: 0.012, cu: 0.004, mo: 0.0015 }, fertilizers: [
-            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.408, ecFactor: 0.95 },
-            { key: "kristalonBrown", n: 3, no3: 3, nh4: 0, p: 4.80, k: 31.55, ca: 0, mg: 2.4, s: 11, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, norm: 0.382, ecFactor: 0.90 },
-            { key: "magnesiumNitrate", n: 11, no3: 11, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.5, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.161, ecFactor: 0.90 },
-            { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, norm: 0.021, ecFactor: 0.30 }
+            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.95 },
+            { key: "kristalonBrown", n: 3, no3: 3, nh4: 0, p: 4.80, k: 31.55, ca: 0, mg: 2.4, s: 11, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.90 },
+            { key: "magnesiumNitrate", n: 11, no3: 11, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.5, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.90 },
+            { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.30 }
         ] },
     lime_work: { targetElements: { n: 19.6, no3: 17.58, nh4: 2.02, p: 3.14, k: 17.93, ca: 15.2, mg: 3.94, s: 5.2, fe: 0.20, mn: 0.02, b: 0.015, zn: 0.015, cu: 0.005, mo: 0.002 }, fertilizers: [] },
     watermelon: { targetElements: { n: 13.5, no3: 12.0, nh4: 1.5, p: 3.5, k: 21.0, ca: 12.0, mg: 4.0, s: 8.5, fe: 0.15, mn: 0.025, b: 0.02, zn: 0.02, cu: 0.006, mo: 0.002 }, fertilizers: [] },
@@ -504,11 +504,14 @@ function applyPresetProfile() {
     setTargetElementsFromBase(profileObj.targetElements || {});
 
     presetSelect.dataset.prev = profileKey;
-    // A profile that defines only targets keeps the user's current fertilizer table.
+    // Built-in profiles keep their fertilizer composition but never impose
+    // preset g/L doses. The user can enter their own rates or run auto-fit.
+    // User-saved profiles restore the exact fertilizer data they saved.
+    const isCustomProfile = profileKey.startsWith('custom_');
     const ferts = profileObj.fertilizers || [];
     if (ferts.length) {
         document.getElementById('fertilizersBody').innerHTML = '';
-        ferts.forEach(f => addFertilizerRow(f));
+        ferts.forEach(f => addFertilizerRow(isCustomProfile ? f : { ...f, norm: 0 }));
     }
 
     calculateAll();
@@ -612,7 +615,6 @@ function setCustomFertilizersDB(db) {
 function readFertilizerFromRow(row) {
     return {
         name: row.querySelector('.input-name').value.trim(),
-        norm: parseVal(row.querySelector('.norm-input').value),
         ecFactor: parseVal(row.querySelector('.ec-factor-input').value),
         n: parseVal(row.querySelector('.val-n').value),
         no3: parseVal(row.querySelector('.val-no3').value),
@@ -688,8 +690,10 @@ function openFertFormModal(editName) {
         `<input type="text" inputmode="decimal" autocomplete="off" id="cf_${k}" placeholder="0" value="${val(k)}"></div>`;
     card.style.maxWidth = '560px';
     card.innerHTML = `
-        <h3 class="modal-title">${editName ? t('editOwnFertTitle') : t('addOwnFertTitle')}</h3>
-        <p class="modal-desc">${t('addOwnFertDesc')}</p>
+        <div class="cf-modal-head" style="display:flex!important; align-items:center!important; justify-content:space-between!important; gap:12px!important; width:100%!important; min-height:48px!important; margin:0 0 14px!important; padding:0!important;">
+            <h3 class="modal-title" style="flex:1 1 auto!important; min-width:0!important; margin:0!important; line-height:1.35!important;">${editName ? t('editOwnFertTitle') : t('addOwnFertTitle')}</h3>
+            <button type="button" class="catalog-modal-close" aria-label="${t('btnCancel')}" title="${t('btnCancel')}" onclick="document.getElementById('fertCatalogModalOverlay').remove()" style="all:unset!important; box-sizing:border-box!important; display:flex!important; flex:0 0 30px!important; align-items:center!important; justify-content:center!important; width:30px!important; height:30px!important; min-width:30px!important; padding:0!important; margin:0!important; border:0!important; outline:0!important; box-shadow:none!important; appearance:none!important; border-radius:0!important; background:transparent!important; color:#789083!important; cursor:pointer!important; opacity:1!important; visibility:visible!important;"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg></button>
+        </div>
         <div class="cf-name">
             <label for="cfName">${t('cfName')}</label>
             <input type="text" id="cfName" maxlength="60" autocomplete="off" placeholder="${t('cfNamePh')}" value="${escapeHtml(editName || '')}">
@@ -699,14 +703,6 @@ function openFertFormModal(editName) {
         <div class="cf-section">${t('cfMicro')}</div>
         <div class="cf-grid">${FERT_FORM_FIELDS.micro.map(field).join('')}</div>
         <label class="cf-check"><input type="checkbox" id="cfOxide"><span>${t('cfOxide')}</span></label>
-        <div class="cf-section">${t('cfExtra')}</div>
-        <div class="cf-grid cf-grid2">
-            <div><label for="cf_norm">${t('cfNorm')}</label>
-                <input type="text" inputmode="decimal" autocomplete="off" id="cf_norm" placeholder="0" value="${val('norm')}"></div>
-            <div><label for="cf_ec">${t('cfEc')}</label>
-                <input type="text" inputmode="decimal" autocomplete="off" id="cf_ec" placeholder="0.9" value="${val('ecFactor')}"></div>
-        </div>
-        <p class="cf-hint">${t('cfEcHint')}</p>
         <p class="cf-error" id="cfMsg" role="alert"></p>
         <div class="modal-buttons cf-actions">
             <button type="button" class="btn-copy" onclick="openFertCatalogModal(window._activeFertRow)">${t('cfBack')}</button>
@@ -747,11 +743,7 @@ function saveFertForm(encodedEditName) {
     if (macroSum > 100.5) return fail(t('cfErrSum', { sum: +macroSum.toFixed(1) }));
     if (!all.some(([k]) => d[k] > 0)) return fail(t('cfErrEmpty'));
 
-    const normRaw = document.getElementById('cf_norm').value, ecRaw = document.getElementById('cf_ec').value;
-    const norm = parseFormNumber(normRaw);
-    const ec = ecRaw.trim() === '' ? 0.9 : parseFormNumber(ecRaw);
-    if (!isFinite(norm) || norm < 0 || !isFinite(ec) || ec < 0) return fail(t('cfErrNum', { f: t('cfNorm') + ' / EC' }));
-    d.norm = norm; d.ecFactor = ec; d.name = name;
+    d.name = name;
 
     const db = getCustomFertilizersDB();
     if (db[name] && name !== editName && !confirm(t('overwriteCustomFert', { name }))) return;
@@ -800,7 +792,9 @@ function openFertCatalogModal(rowTr) {
 
     overlay.innerHTML = `
         <div class="modal-card" style="max-width: 540px; max-height: 85vh; overflow-y: auto;">
-            <h3 class="modal-title">${t('btnSelectFert')}</h3>
+            <div class="cf-modal-head" style="display:flex!important; align-items:center!important; justify-content:space-between!important; gap:12px!important; width:100%!important; margin:0 0 8px!important;">
+                <h3 class="modal-title" style="flex:1 1 auto!important; min-width:0!important; margin:0!important;">${t('btnSelectFert')}</h3>
+            </div>
             <p class="modal-desc">${t('catalogDesc')}</p>
 
             <div class="fert-addbar">
@@ -819,6 +813,18 @@ function openFertCatalogModal(rowTr) {
         </div>
     `;
     document.body.appendChild(overlay);
+    const catalogHead = overlay.querySelector('.cf-modal-head');
+    if (catalogHead) {
+        const closeButton = document.createElement('button');
+        closeButton.type = 'button';
+        closeButton.className = 'catalog-modal-close';
+        closeButton.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>';
+        closeButton.setAttribute('aria-label', t('btnCancel'));
+        closeButton.title = t('btnCancel');
+        closeButton.addEventListener('click', () => overlay.remove());
+        closeButton.style.cssText = 'all:unset!important; box-sizing:border-box!important; display:flex!important; flex:0 0 30px!important; align-items:center!important; justify-content:center!important; width:30px!important; height:30px!important; min-width:30px!important; padding:0!important; margin:0!important; border:0!important; border-radius:6px!important; background:transparent!important; color:#789083!important; cursor:pointer!important; opacity:1!important; visibility:visible!important;';
+        catalogHead.appendChild(closeButton);
+    }
     window._activeFertRow = rowTr;
     void overlay.offsetWidth;
     overlay.classList.add('active');
@@ -833,7 +839,7 @@ function applyFertilizerDataToRow(row, data, displayName, fertKey = '') {
         nameInput.removeAttribute('data-fert-key');
     }
 
-    row.querySelector('.norm-input').value = data.norm ?? 0;
+    row.querySelector('.norm-input').value = 0;
     row.querySelector('.ec-factor-input').value = data.ecFactor ?? 0;
     row.querySelector('.val-n').value = data.n ?? 0;
     row.querySelector('.val-no3').value = data.no3 ?? 0;
@@ -1099,10 +1105,30 @@ function autoFitNorms() {
         return show(excess.length ? t('autoFitExcess', { list: excess.join('; ') }) : t('autoFitNoTargets'));
     }
 
+    // Save the original rates as plain values, not DOM row references.
+    // This remains usable even if the table rows are rebuilt before Undo is clicked.
+    window.__autoFitUndo = [...rowsEl].map(row => row.querySelector('.norm-input').value);
+    const undoButton = document.getElementById('undoAutoFitBtn');
+    if (undoButton) {
+        const labels = {
+            uk: '↶ Скасувати автопідбір',
+            ru: '↶ Отменить автоподбор',
+            en: '↶ Undo auto-fit',
+            fr: '↶ Annuler l’ajustement',
+            de: '↶ Auto-Anpassung rückgängig',
+            es: '↶ Deshacer ajuste'
+        };
+        undoButton.textContent = labels[currentLang] || labels.en;
+        undoButton.hidden = false;
+        undoButton.style.setProperty('display', 'inline-flex', 'important');
+    }
+
     // Fertilizers that supply none of the targeted elements keep their current rate.
+    window.__autoFitWriting = true;
     rowsEl.forEach((row, j) => {
         if (fit.covered[j]) row.querySelector('.norm-input').value = +fit.rates[j].toFixed(3);
     });
+    window.__autoFitWriting = false;
     calculateAll();
 
     const fresh = getFertilizersFromTable();
@@ -1128,6 +1154,37 @@ function autoFitNorms() {
         show(poor.length ? t('autoFitPoor', { list: poor.join(', ') }) : t('autoFitDone', { avg }));
     }
 }
+
+function undoAutoFitNorms() {
+    const snapshot = window.__autoFitUndo;
+    if (!Array.isArray(snapshot) || !snapshot.length) return;
+    const currentRows = document.querySelectorAll('#fertilizersBody tr');
+    window.__autoFitWriting = true;
+    currentRows.forEach((row, index) => {
+        const input = row.querySelector('.norm-input');
+        if (input && index < snapshot.length) input.value = snapshot[index];
+    });
+    window.__autoFitWriting = false;
+    window.__autoFitUndo = null;
+    const button = document.getElementById('undoAutoFitBtn');
+    if (button) {
+        button.hidden = true;
+        button.style.setProperty('display', 'none', 'important');
+    }
+    calculateAll();
+}
+
+document.addEventListener('input', event => {
+    if (window.__autoFitWriting) return;
+    if (event.target && event.target.matches('#fertilizersBody .norm-input')) {
+        window.__autoFitUndo = null;
+        const button = document.getElementById('undoAutoFitBtn');
+        if (button) {
+            button.hidden = true;
+            button.style.display = 'none';
+        }
+    }
+});
 
 function copyResults(listId, titleKey) {
     const listEl = document.getElementById(listId);
@@ -2280,8 +2337,26 @@ function importSharedHash() {
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
 }
 
+function isPreviewHost() {
+    return location.hostname === 'raw.githack.com' || location.hostname.endsWith('.raw.githack.com');
+}
+
 function registerServiceWorker() {
     if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
+
+    // raw.githack is a temporary preview CDN, not the production origin.
+    // A service worker there can keep presenting stale preview assets and
+    // repeatedly request an update that cannot be applied reliably.
+    if (isPreviewHost()) {
+        navigator.serviceWorker.getRegistrations().then(registrations => {
+            const prefix = location.origin + location.pathname.replace(/[^/]*$/, '');
+            registrations
+                .filter(reg => reg.scope.startsWith(prefix))
+                .forEach(reg => reg.unregister().catch(() => {}));
+        }).catch(() => {});
+        return;
+    }
+
     const root = (window.__ROOT__ || './');
     navigator.serviceWorker.register(root + 'sw.js').catch(() => {});
 }
@@ -2696,6 +2771,8 @@ function renderUpdateBanner(focusNow) {
 }
 
 function showUpdateBanner(latest) {
+    // Never display production update UI on temporary preview hosts.
+    if (isPreviewHost()) { hideUpdateBanner(); return; }
     updateLatest = latest; bannerMsg = null; updateBusy = false;
     renderUpdateBanner(true);
 }
@@ -2714,7 +2791,10 @@ async function installUpdate() {
 }
 
 async function checkForNewVersion(force) {
-    if (!/^https?:$/.test(location.protocol) || !APP_VERSION) return null;
+    if (isPreviewHost() || !/^https?:$/.test(location.protocol) || !APP_VERSION) {
+        hideUpdateBanner();
+        return null;
+    }
     lastUpdateCheck = Date.now();
     try {
         const latest = await fetchLatestVersion();
@@ -2727,6 +2807,13 @@ async function checkForNewVersion(force) {
 
 (function initUpdates() {
     const btn = document.getElementById('updateBtn');
+    // Preview builds are served from a mutable CDN path. Version prompts and
+    // the production service-worker update flow are intentionally disabled.
+    if (isPreviewHost()) {
+        if (btn) btn.hidden = true;
+        hideUpdateBanner();
+        return;
+    }
     if (btn && /^https?:$/.test(location.protocol) && 'serviceWorker' in navigator) btn.hidden = false;
     setTimeout(() => checkForNewVersion(false), 3000);
     document.addEventListener('visibilitychange', () => {

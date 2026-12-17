@@ -177,6 +177,7 @@ def build_page(src_html, lang, d, args, rel_root):
         rel_root, '' if l == 'uk' else l + '/', l, ' aria-current="page"' if l == lang else '', NAMES[l]) for l in LANGS)
     out = (out.replace('{{ROOT}}', rel_root).replace('{{HREFLANG}}', hreflang)
               .replace('{{LANG_BOOT}}', boot).replace('{{LANG_LINKS}}', nav)
+              .replace('{{APP_BUILD}}', APP['build'])
               .replace('{{APP_VERSION}}', ('%s · %s' % (APP['version'], APP['date'])) if APP['date'] else APP['version']))
     return out
 
@@ -281,7 +282,15 @@ self.addEventListener('activate', e => e.waitUntil((async () => {
 self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
-  if (new URL(r.url).pathname.endsWith('/version.json')) return;
+  const requestPath = new URL(r.url).pathname;
+  if (requestPath.endsWith('/version.json')) return;
+  // Always load the application script from the current deployment.
+  // The approved offline cache may contain an older app.js and must not
+  // override a freshly deployed form or calculation fix.
+  if (requestPath.endsWith('/app.js')) {
+    e.respondWith(fetch(new Request(r, { cache: 'no-store' })));
+    return;
+  }
 
   e.respondWith((async () => {
     const approved = await getApproved();

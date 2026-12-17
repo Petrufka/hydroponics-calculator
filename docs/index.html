@@ -3,7 +3,7 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/><meta content="2d71b3b50d" name="app-build"/><meta content="1.8.7" name="app-version"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/><meta content="e8c41b7d92" name="app-build"/><meta content="1.8.8" name="app-version"/>
 <title id="pageTitle">Калькулятор гідропоніки (EC &amp; pH) — наважки добрив, pH, EC</title>
 <meta content="Безкоштовний онлайн-калькулятор гідропоніки: наважки добрив на бак, EC, pH, доза кислоти, долив води. Профілі для томатів, огірків, полуниці, лимона." id="metaDesc" name="description"/>
 <meta content="калькулятор гідропоніки, гідропоніка, EC, pH, розрахунок добрив, живильний розчин, hydroponics calculator, nutrient solution, Kristalon, кальцієва селітра" name="keywords"/>
@@ -1616,6 +1616,7 @@ html body .app-header #langDropdown{
 <button class="btn-action btn-secondary" data-i18n="btnAddFert" onclick="addFertilizerRow()">+ Додати добриво</button>
 <button class="btn-action btn-secondary" data-i18n="btnMyBase" onclick="openFertCatalogModal(null)">📚 База добрив</button>
 <button class="btn-action" data-i18n="btnAutoFit" data-tip="tipAutoFit" onclick="autoFitNorms()">✨ Автопідбір норм</button>
+<button class="btn-copy" id="undoAutoFitBtn" onclick="undoAutoFitNorms()" type="button" style="display:none">↶ Undo auto-fit</button>
 <p class="hint" data-i18n="hintEc">Коефіцієнти «EC, mS/cm на 1 г/л» орієнтовні. Для точного розрахунку розчиніть 1 г добрива в 1 л води та виміряйте приріст EC кондуктометром (за вирахуванням фонового EC води). Значення в цьому стовпці завжди в mS/см, незалежно від вибраної вгорі одиниці.</p>
 </div>
 <details class="ph-adv calib">
@@ -2135,7 +2136,7 @@ html body .app-header #langDropdown{
 <script src="./i18n.js"></script>
 <script src="./i18n.extra.js"></script>
 <script src="./calc.js"></script>
-<script src="./app.js"></script>
+<script src="./app.js?v=d2f8a61c93"></script>
 </body>
 </html>
 <style id="mobile-header-shadow-clip-v87">
