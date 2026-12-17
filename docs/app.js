@@ -1099,10 +1099,31 @@ function autoFitNorms() {
         return show(excess.length ? t('autoFitExcess', { list: excess.join('; ') }) : t('autoFitNoTargets'));
     }
 
+    // Keep a one-step undo snapshot before changing any fertilizer rates.
+    window.__autoFitUndo = [...rowsEl].map(row => ({
+        row,
+        value: row.querySelector('.norm-input').value
+    }));
+    const undoButton = document.getElementById('undoAutoFitBtn');
+    if (undoButton) {
+        const labels = {
+            uk: '↶ Скасувати автопідбір',
+            ru: '↶ Отменить автоподбор',
+            en: '↶ Undo auto-fit',
+            fr: '↶ Annuler l’ajustement',
+            de: '↶ Auto-Anpassung rückgängig',
+            es: '↶ Deshacer ajuste'
+        };
+        undoButton.textContent = labels[currentLang] || labels.en;
+        undoButton.hidden = false;
+    }
+
     // Fertilizers that supply none of the targeted elements keep their current rate.
+    window.__autoFitWriting = true;
     rowsEl.forEach((row, j) => {
         if (fit.covered[j]) row.querySelector('.norm-input').value = +fit.rates[j].toFixed(3);
     });
+    window.__autoFitWriting = false;
     calculateAll();
 
     const fresh = getFertilizersFromTable();
@@ -1128,6 +1149,32 @@ function autoFitNorms() {
         show(poor.length ? t('autoFitPoor', { list: poor.join(', ') }) : t('autoFitDone', { avg }));
     }
 }
+
+function undoAutoFitNorms() {
+    const snapshot = window.__autoFitUndo;
+    if (!snapshot || !snapshot.length) return;
+    window.__autoFitWriting = true;
+    snapshot.forEach(item => {
+        if (item.row && item.row.isConnected) {
+            const input = item.row.querySelector('.norm-input');
+            if (input) input.value = item.value;
+        }
+    });
+    window.__autoFitWriting = false;
+    window.__autoFitUndo = null;
+    const button = document.getElementById('undoAutoFitBtn');
+    if (button) button.hidden = true;
+    calculateAll();
+}
+
+document.addEventListener('input', event => {
+    if (window.__autoFitWriting) return;
+    if (event.target && event.target.matches('#fertilizersBody .norm-input')) {
+        window.__autoFitUndo = null;
+        const button = document.getElementById('undoAutoFitBtn');
+        if (button) button.hidden = true;
+    }
+});
 
 function copyResults(listId, titleKey) {
     const listEl = document.getElementById(listId);
