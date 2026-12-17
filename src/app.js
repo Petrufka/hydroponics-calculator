@@ -2325,8 +2325,26 @@ function importSharedHash() {
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
 }
 
+function isPreviewHost() {
+    return location.hostname === 'raw.githack.com';
+}
+
 function registerServiceWorker() {
     if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
+
+    // raw.githack is a temporary preview CDN, not the production origin.
+    // A service worker there can keep presenting stale preview assets and
+    // repeatedly request an update that cannot be applied reliably.
+    if (isPreviewHost()) {
+        navigator.serviceWorker.getRegistrations().then(registrations => {
+            const prefix = location.origin + location.pathname.replace(/[^/]*$/, '');
+            registrations
+                .filter(reg => reg.scope.startsWith(prefix))
+                .forEach(reg => reg.unregister().catch(() => {}));
+        }).catch(() => {});
+        return;
+    }
+
     const root = (window.__ROOT__ || './');
     navigator.serviceWorker.register(root + 'sw.js').catch(() => {});
 }
@@ -2772,6 +2790,13 @@ async function checkForNewVersion(force) {
 
 (function initUpdates() {
     const btn = document.getElementById('updateBtn');
+    // Preview builds are served from a mutable CDN path. Version prompts and
+    // the production service-worker update flow are intentionally disabled.
+    if (isPreviewHost()) {
+        if (btn) btn.hidden = true;
+        hideUpdateBanner();
+        return;
+    }
     if (btn && /^https?:$/.test(location.protocol) && 'serviceWorker' in navigator) btn.hidden = false;
     setTimeout(() => checkForNewVersion(false), 3000);
     document.addEventListener('visibilitychange', () => {
