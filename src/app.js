@@ -794,7 +794,6 @@ function openFertCatalogModal(rowTr) {
         <div class="modal-card" style="max-width: 540px; max-height: 85vh; overflow-y: auto;">
             <div class="cf-modal-head" style="display:flex!important; align-items:center!important; justify-content:space-between!important; gap:12px!important; width:100%!important; margin:0 0 8px!important;">
                 <h3 class="modal-title" style="flex:1 1 auto!important; min-width:0!important; margin:0!important;">${t('btnSelectFert')}</h3>
-                <span role="button" tabindex="0" aria-label="${t('btnCancel')}" title="${t('btnCancel')}" onclick="document.getElementById('fertCatalogModalOverlay').remove()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('fertCatalogModalOverlay').remove()}" style="all:unset!important; box-sizing:border-box!important; flex:0 0 42px!important; width:42px!important; height:42px!important; min-width:42px!important; display:grid!important; place-items:center!important; border:2px solid #1d7650!important; border-radius:10px!important; background:#e8f5ed!important; color:#174d35!important; font-family:Arial,sans-serif!important; font-size:30px!important; font-weight:700!important; line-height:1!important; text-align:center!important; cursor:pointer!important; visibility:visible!important; opacity:1!important;">×</span>
             </div>
             <p class="modal-desc">${t('catalogDesc')}</p>
 
@@ -813,47 +812,19 @@ function openFertCatalogModal(rowTr) {
             </div>
         </div>
     `;
-    // Build the catalog close control after the modal markup is parsed.
-    // This avoids inherited button styles and template/CSS layout collisions.
-    const catalogCard = overlay.querySelector('.modal-card');
-    const catalogTitle = catalogCard && catalogCard.querySelector('h3.modal-title');
-    if (catalogCard && catalogTitle) {
-        const titleRow = document.createElement('div');
-        titleRow.style.setProperty('display', 'flex', 'important');
-        titleRow.style.setProperty('align-items', 'center', 'important');
-        titleRow.style.setProperty('justify-content', 'space-between', 'important');
-        titleRow.style.setProperty('gap', '12px', 'important');
-        titleRow.style.setProperty('width', '100%', 'important');
-        titleRow.style.setProperty('margin', '0 0 8px', 'important');
-        catalogTitle.style.setProperty('margin', '0', 'important');
-        catalogTitle.style.setProperty('flex', '1 1 auto', 'important');
-        catalogTitle.style.setProperty('min-width', '0', 'important');
-        catalogTitle.parentNode.insertBefore(titleRow, catalogTitle);
-        titleRow.appendChild(catalogTitle);
-
+    document.body.appendChild(overlay);
+    const catalogHead = overlay.querySelector('.cf-modal-head');
+    if (catalogHead) {
         const closeButton = document.createElement('button');
         closeButton.type = 'button';
+        closeButton.className = 'catalog-modal-close';
         closeButton.textContent = '×';
         closeButton.setAttribute('aria-label', t('btnCancel'));
         closeButton.title = t('btnCancel');
         closeButton.addEventListener('click', () => overlay.remove());
-        const closeStyles = {
-            all: 'unset', boxSizing: 'border-box', flex: '0 0 42px',
-            width: '42px', height: '42px', minWidth: '42px',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            border: '2px solid #1d7650', borderRadius: '10px',
-            background: '#e8f5ed', color: '#174d35',
-            fontFamily: 'Arial, sans-serif', fontSize: '30px',
-            fontWeight: '700', lineHeight: '1', textAlign: 'center',
-            cursor: 'pointer', opacity: '1', visibility: 'visible'
-        };
-        Object.entries(closeStyles).forEach(([key, value]) => closeButton.style.setProperty(
-            key.replace(/[A-Z]/g, m => '-' + m.toLowerCase()), value, 'important'
-        ));
-        titleRow.appendChild(closeButton);
+        closeButton.style.cssText = 'display:flex!important; flex:0 0 42px!important; align-items:center!important; justify-content:center!important; width:42px!important; height:42px!important; min-width:42px!important; padding:0!important; margin:0!important; border:2px solid #1d7650!important; border-radius:10px!important; background:#e8f5ed!important; color:#174d35!important; font:700 30px/1 Arial,sans-serif!important; cursor:pointer!important; opacity:1!important; visibility:visible!important;';
+        catalogHead.appendChild(closeButton);
     }
-
-    document.body.appendChild(overlay);
     window._activeFertRow = rowTr;
     void overlay.offsetWidth;
     overlay.classList.add('active');
