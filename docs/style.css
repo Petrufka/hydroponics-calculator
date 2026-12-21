@@ -4216,3 +4216,83 @@ html body .app-header .header-social-links {
     box-sizing: border-box !important;
   }
 }
+
+
+/* Main desktop header: explicit two-row layout for the actual header markup. */
+@media (min-width: 1280px) {
+  html body .app-header .app-header-inner > div:nth-child(2) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 360px) !important;
+    grid-template-rows: auto auto !important;
+    align-items: center !important;
+    column-gap: 12px !important;
+    row-gap: 10px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  html body .app-header .app-header-inner > div:nth-child(2) > .header-social-and-lang {
+    grid-column: 1 / -1 !important;
+    grid-row: 1 !important;
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 12px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  html body .app-header .app-header-inner > div:nth-child(2) .header-social-links {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex: 0 0 auto !important;
+  }
+  html body .app-header .app-header-inner > div:nth-child(2) #langDropdown {
+    width: 190px !important;
+    min-width: 190px !important;
+    flex: 0 0 190px !important;
+  }
+  html body .app-header .app-header-inner > div:nth-child(2) > .hdr-tools {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    gap: 10px !important;
+  }
+  html body .app-header .app-header-inner > div:nth-child(2) .hdr-ecunit {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    width: max-content !important;
+    max-width: max-content !important;
+    min-width: 0 !important;
+    padding: 5px 7px !important;
+    gap: 5px !important;
+    white-space: nowrap !important;
+  }
+  html body .app-header .app-header-inner > div:nth-child(2) .hdr-ecunit select {
+    flex: 0 0 100px !important;
+    width: 100px !important;
+    min-width: 100px !important;
+    max-width: 100px !important;
+    padding: 0 23px 0 7px !important;
+    box-sizing: border-box !important;
+  }
+  html body .app-header .app-header-inner > div:nth-child(2) .btn-share {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+  }
+  html body .app-header .app-header-inner > div:nth-child(2) > .readouts {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+}
