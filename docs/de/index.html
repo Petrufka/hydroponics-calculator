@@ -3,7 +3,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/><meta content="90fbfaec3e" name="app-build"/><meta content="1.8.8" name="app-version"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/><meta content="9b841fedf3" name="app-build"/><meta content="1.8.8" name="app-version"/>
 <title id="pageTitle">Hydroponik-Rechner (EC &amp; pH) — Düngerdosierung, pH, EC</title>
 <meta content="Kostenloser Hydroponik-Rechner: Düngermengen pro Tank, EC, pH, Säuredosis und Wassernachfüllung. Profile für Tomate, Gurke, Erdbeere, Zitrone." id="metaDesc" name="description"/>
 <meta content="калькулятор гідропоніки, гідропоніка, EC, pH, розрахунок добрив, живильний розчин, hydroponics calculator, nutrient solution, Kristalon, кальцієва селітра" name="keywords"/>
@@ -2137,7 +2137,7 @@ html body .app-header #langDropdown{
 <script src="../i18n.js"></script>
 <script src="../i18n.extra.js"></script>
 <script src="../calc.js"></script>
-<script src="../app.js?v=90fbfaec3e"></script>
+<script src="../app.js?v=9b841fedf3"></script>
 </body>
 </html>
 <style id="mobile-header-shadow-clip-v87">
@@ -2328,6 +2328,25 @@ html body .app-header :is(.header-social-link,.btn-share,#langDropdown):focus-vi
     padding:12px 10px!important;
     justify-content:center!important;
     box-sizing:border-box!important;
+  }
+}
+</style>
+<style id="desktop-header-background-height-v1">
+/* Remove the oversized desktop hero area after the readout cards were compacted.
+   Let the header background follow the actual content height; keep mobile unchanged. */
+@media (min-width:1101px){
+  html body .app-header{
+    height:auto!important;
+    min-height:0!important;
+    padding-top:0!important;
+    padding-bottom:0!important;
+  }
+  html body .app-header .app-header-inner{
+    height:auto!important;
+    min-height:0!important;
+    padding-top:22px!important;
+    padding-bottom:22px!important;
+    align-items:center!important;
   }
 }
 </style>
