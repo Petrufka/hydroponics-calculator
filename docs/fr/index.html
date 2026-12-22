@@ -3,7 +3,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/><meta content="c254d1f31d" name="app-build"/><meta content="1.8.8" name="app-version"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/><meta content="34ba5bb41d" name="app-build"/><meta content="1.8.8" name="app-version"/>
 <title id="pageTitle">Calculateur d'hydroponie (EC &amp; pH) — dosage des engrais, pH, EC</title>
 <meta content="Calculateur d'hydroponie gratuit : dosage des engrais par bac, EC, pH, dose d'acide et appoint d'eau. Profils tomate, concombre, fraise, citron." id="metaDesc" name="description"/>
 <meta content="калькулятор гідропоніки, гідропоніка, EC, pH, розрахунок добрив, живильний розчин, hydroponics calculator, nutrient solution, Kristalon, кальцієва селітра" name="keywords"/>
@@ -2137,7 +2137,7 @@ html body .app-header #langDropdown{
 <script src="../i18n.js"></script>
 <script src="../i18n.extra.js"></script>
 <script src="../calc.js"></script>
-<script src="../app.js?v=c254d1f31d"></script>
+<script src="../app.js?v=34ba5bb41d"></script>
 </body>
 </html>
 <style id="mobile-header-shadow-clip-v87">
@@ -2257,6 +2257,11 @@ html body .app-header :is(.header-social-link,.btn-share,#langDropdown):focus-vi
   html body .app-header .header-left h1{font-size:clamp(1.08rem,5vw,1.3rem)!important}
   html body .app-header .readout{min-height:52px!important;border-radius:12px!important}
   html body .app-header .hdr-tools{gap:8px!important}
+}
+@media (max-width:760px){
+  /* Keep social icons inside their row; the previous positive offset overlapped the language control. */
+  html body .app-header .header-social-links{transform:none!important}
+  html body .app-header .header-social-and-lang{gap:6px!important}
 }
 @media (prefers-reduced-motion:reduce){
   html body .app-header .btn-share{transition:none!important}
