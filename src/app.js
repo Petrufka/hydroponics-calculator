@@ -2989,7 +2989,7 @@ function renderCropPicker() {
     add.className = 'crop-item crop-add';
     add.innerHTML = `<span class="ci-ico" aria-hidden="true">➕</span><span class="ci-name">${escapeHtml(t('cropAdd'))}</span>`;
     add.addEventListener('click', openSaveModal);
-    frag.appendChild(add);
+    frag.prepend(add);
     list.replaceChildren(frag);
 }
 

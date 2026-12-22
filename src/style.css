@@ -2152,3 +2152,4 @@ html body #fertilizersTable tbody td { padding: 4px 2px !important; }
 .about-card p, .about-card li { line-height:1.6; }
 .about-card ul { padding-left:20px; }
 .crop-picker { position: static; }
+@media (min-width:1200px) { .app-header .app-sub { max-width: 390px; } }
