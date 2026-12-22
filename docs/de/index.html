@@ -3,7 +3,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/><meta content="782e9302ee" name="app-build"/><meta content="1.8.8" name="app-version"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/><meta content="90fbfaec3e" name="app-build"/><meta content="1.8.8" name="app-version"/>
 <title id="pageTitle">Hydroponik-Rechner (EC &amp; pH) — Düngerdosierung, pH, EC</title>
 <meta content="Kostenloser Hydroponik-Rechner: Düngermengen pro Tank, EC, pH, Säuredosis und Wassernachfüllung. Profile für Tomate, Gurke, Erdbeere, Zitrone." id="metaDesc" name="description"/>
 <meta content="калькулятор гідропоніки, гідропоніка, EC, pH, розрахунок добрив, живильний розчин, hydroponics calculator, nutrient solution, Kristalon, кальцієва селітра" name="keywords"/>
@@ -2137,7 +2137,7 @@ html body .app-header #langDropdown{
 <script src="../i18n.js"></script>
 <script src="../i18n.extra.js"></script>
 <script src="../calc.js"></script>
-<script src="../app.js?v=782e9302ee"></script>
+<script src="../app.js?v=90fbfaec3e"></script>
 </body>
 </html>
 <style id="mobile-header-shadow-clip-v87">
@@ -2307,6 +2307,26 @@ html body .app-header :is(.header-social-link,.btn-share,#langDropdown):focus-vi
     width:100%!important;
     min-width:0!important;
     max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+}
+</style>
+<style id="desktop-readout-card-height-v1">
+/* Keep desktop readout cards content-sized instead of stretching to header height. */
+@media (min-width:1101px){
+  html body .app-header .readouts{
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    align-self:flex-end!important;
+    align-items:stretch!important;
+  }
+  html body .app-header .readout{
+    height:104px!important;
+    min-height:104px!important;
+    max-height:104px!important;
+    padding:12px 10px!important;
+    justify-content:center!important;
     box-sizing:border-box!important;
   }
 }
