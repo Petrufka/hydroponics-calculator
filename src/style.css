@@ -2139,3 +2139,16 @@ html body #fertilizersTable tbody td { padding: 4px 2px !important; }
 .herb-range { margin:12px 0 0; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:600; line-height:1.5; background:#eef8f0; border:1px solid #cfe7d5; color:#17532f; }
 .herb-range[data-state="out"] { background:#fff7e8; border-color:#f0d9a6; color:#7a5200; }
 .herb-range[hidden] { display:none; }
+
+/* своя культура и описание */
+.crop-add { border-style:dashed !important; }
+.cf-crop { display:grid; grid-template-columns:minmax(0,1fr) 90px; gap:10px; margin-bottom:10px; text-align:left; }
+.cf-crop label, .cf-range label, .cf-name { display:block; font-size:12px; font-weight:700; text-align:left; }
+.cf-crop input, .cf-crop select, .cf-range input { width:100%; box-sizing:border-box; min-height:40px; margin-top:4px; font-size:16px; }
+.cf-name { margin-bottom:4px; }
+.cf-range-title { margin:12px 0 6px; }
+.cf-range { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:14px; }
+#saveModalOverlay .modal-card { max-height:calc(100vh - 32px); max-height:calc(100dvh - 32px); overflow-y:auto; }
+.about-card p, .about-card li { line-height:1.6; }
+.about-card ul { padding-left:20px; }
+.crop-picker { position: static; }

@@ -421,7 +421,7 @@ function loadCustomProfilesToSelect() {
         for (const key in customProfiles) {
             const opt = document.createElement('option');
             opt.value = 'custom_' + key;
-            opt.textContent = '⭐ ' + key;
+            opt.textContent = (customProfiles[key].icon || '⭐') + ' ' + key;
             opt.dataset.custom = 'true';
             select.appendChild(opt);
         }
@@ -432,38 +432,68 @@ function openSaveModal() {
     const modal = document.getElementById('saveModalOverlay');
     const input = document.getElementById('modalProfileNameInput');
     input.value = '';
+    ['modalCropName', 'modalEcMin', 'modalEcMax', 'modalPhMin', 'modalPhMax'].forEach(id => { $(id).value = ''; });
+    $('modalCropIcon').value = '🌱';
+    const saved = readCustomProfiles();
+    $('modalCropList').replaceChildren(...[...new Set(Object.values(saved).map(p => p.crop).filter(Boolean))].map(c => new Option(c)));
     modal.classList.add('active');
-    setTimeout(() => input.focus(), 50);
+    setTimeout(() => $('modalCropName').focus(), 50);
 }
 
 function closeSaveModal() {
     document.getElementById('saveModalOverlay').classList.remove('active');
 }
 
+function readCustomProfiles() {
+    try { return JSON.parse(localStorage.getItem('hydro_custom_profiles') || '{}') || {}; } catch (e) { return {}; }
+}
+
+function getProfile(value) {                        // built-in or user-saved profile by the value of the list
+    if (!value) return null;
+    if (value.startsWith('custom_')) return readCustomProfiles()[value.slice(7)] || null;
+    return presetProfilesData[value] || null;
+}
+
 function confirmSaveProfile() {
-    const input = document.getElementById('modalProfileNameInput');
-    const name = input.value.trim();
-    if (!name) {
+    const stage = $('modalProfileNameInput').value.trim();
+    const crop = $('modalCropName').value.trim().replace(/:/g, ' ');
+    if (!stage) {
         alert(t('alertEnterName'));
         return;
     }
+    const name = crop ? `${crop}: ${stage}` : stage;
 
     const profileData = {
         targetElements: getTargetElementsBase(),
         fertilizers: getFertilizersFromTable()
     };
+    if (crop) { profileData.crop = crop; profileData.icon = $('modalCropIcon').value; }
+
+    // the guide range is optional, but half a range cannot be checked
+    const ids = ['modalEcMin', 'modalEcMax', 'modalPhMin', 'modalPhMax'];
+    if (ids.some(id => $(id).value.trim() !== '')) {
+        const ec = [readEc('modalEcMin'), readEc('modalEcMax')];
+        const ph = [parseVal($('modalPhMin').value), parseVal($('modalPhMax').value)];
+        if (!(ec[0] > 0 && ec[1] >= ec[0] && ph[0] > 0 && ph[1] >= ph[0] && ph[1] <= 14)) { alert(t('alertRange')); return; }
+        profileData.range = { ec, ph };
+    }
 
     try {
-        let customProfiles = JSON.parse(localStorage.getItem('hydro_custom_profiles') || '{}');
+        const customProfiles = readCustomProfiles();
         if (customProfiles[name] && !confirm(t('confirmOverwrite', { name }))) return;
         customProfiles[name] = profileData;
         localStorage.setItem('hydro_custom_profiles', JSON.stringify(customProfiles));
-        
+
         loadCustomProfilesToSelect();
-        document.getElementById('presetProfile').value = 'custom_' + name;
-        document.getElementById('presetProfile').dataset.prev = 'custom_' + name;
+        const select = document.getElementById('presetProfile');
+        select.value = 'custom_' + name;
+        select.dataset.prev = 'custom_' + name;
+        if (profileData.range) $('targetPh').value = +((profileData.range.ph[0] + profileData.range.ph[1]) / 2).toFixed(1);
         closeSaveModal();
-    } catch(e) {}
+        calculateAll();
+        dashPickerSig = '';
+        scheduleDashboard();
+    } catch(e) { alert(t('alertSaveFail')); }
 }
 
 function openDeleteModal() {
@@ -508,6 +538,8 @@ function confirmDeleteProfile() {
             applyPresetProfile();
         }
         closeDeleteModal();
+        dashPickerSig = '';
+        scheduleDashboard();
     } catch(e) {}
 }
 
@@ -2920,7 +2952,14 @@ function renderCropPicker() {
     const opts = {};
     Array.from(sel.options).forEach(o => { opts[o.value] = o; });
     const frag = document.createDocumentFragment();
-    DASH_CROPS.forEach(c => {
+    const own = [], saved = readCustomProfiles();
+    Object.keys(saved).forEach(key => {
+        const p = saved[key], id = p.crop || '';
+        let c = own.find(x => x.own === id);
+        if (!c) own.push(c = { own: id, icon: p.icon || '⭐', name: id || t('cropMine'), profiles: [] });
+        c.profiles.push('custom_' + key);
+    });
+    DASH_CROPS.concat(own).forEach(c => {
         const present = c.profiles.filter(v => opts[v]);
         if (!present.length) return;
         const active = present.indexOf(current) >= 0;
@@ -2928,7 +2967,7 @@ function renderCropPicker() {
         btn.type = 'button';
         btn.className = 'crop-item' + (active ? ' active' : '');
         btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-        btn.innerHTML = `<span class="ci-ico" aria-hidden="true">${c.icon}</span><span class="ci-name">${escapeHtml(t(c.key))}</span>`;
+        btn.innerHTML = `<span class="ci-ico" aria-hidden="true">${c.icon}</span><span class="ci-name">${escapeHtml(c.key ? t(c.key) : c.name)}</span>`;
         btn.addEventListener('click', () => { if (!active) chooseProfile(present.find(v => /_fruit$/.test(v)) || present[0]); });
         frag.appendChild(btn);
         if (active && present.length > 1) {
@@ -2945,6 +2984,12 @@ function renderCropPicker() {
             frag.appendChild(stages);
         }
     });
+    const add = document.createElement('button');
+    add.type = 'button';
+    add.className = 'crop-item crop-add';
+    add.innerHTML = `<span class="ci-ico" aria-hidden="true">➕</span><span class="ci-name">${escapeHtml(t('cropAdd'))}</span>`;
+    add.addEventListener('click', openSaveModal);
+    frag.appendChild(add);
     list.replaceChildren(frag);
 }
 
@@ -3004,7 +3049,7 @@ function renderDashboardSummary() {
 function renderHerbRange() {                        // recommended EC / pH for the selected herb
     const box = document.getElementById('herbRange'), sel = document.getElementById('presetProfile');
     if (!box || !sel) return;
-    const r = (presetProfilesData[sel.value] || {}).range;
+    const r = (getProfile(sel.value) || {}).range;
     box.hidden = !r;
     if (!r) return;
     const total = parseFloat(dashText('headerTotalEc').replace(',', '.')) || 0;

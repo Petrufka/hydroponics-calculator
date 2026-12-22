@@ -42,7 +42,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ROOT}}style.css?v=design-2.0.0">
+    <link rel="stylesheet" href="{{ROOT}}style.css?v=design-2.1.0">
     <link rel="manifest" href="{{ROOT}}manifest.webmanifest">
     <link rel="icon" type="image/png" sizes="192x192" href="{{ROOT}}icons/icon-192.png">
     <link rel="apple-touch-icon" href="{{ROOT}}icons/icon-192.png">
@@ -523,6 +523,11 @@
 </section>
 
 
+    <section class="card about-card" data-tab="recipe">
+        <h2 data-i18n="aboutTitle">Про калькулятор</h2>
+        <p data-i18n="aboutText">Калькулятор гідропоніки допомагає приготувати поживний розчин: оберіть культуру, вкажіть об’єм бака та воду й отримайте наважки добрив у грамах.</p>
+        <ul><li data-i18n="about1">Готові профілі для овочів, ягід, цитрусових і зелені та власні культури.</li><li data-i18n="about2">Розрахунок EC і pH, доза кислоти, долив води.</li><li data-i18n="about3">Баки A/B і щоденник вимірювань з графіками.</li><li data-i18n="about4">Шість мов, працює на телефоні та без інтернету. Розрахунки орієнтовні: перевіряйте розчин приладами.</li></ul>
+    </section>
     <section class="card how-card" data-tab="recipe">
         <h2 data-i18n="howTitle">📖 Як користуватися цим розділом</h2>
         <div class="how-body" data-i18n="howRecipe"><ol><li>Оберіть культуру в «Базі профілів» — цільовий склад і добрива підставляться самі. Або введіть свої цілі вручну.</li><li>Вкажіть <b>об'єм бака</b> у літрах і <b>фоновий EC води</b> (EC звичайної води без добрив; якщо не знаєте — залиште 0).</li><li>Перевірте таблицю добрив. Свої добрива додайте кнопкою «+ Додати добриво», а типові виберіть через 📚. Кнопка «✨ Автопідбір норм» сама підбере кількості під ціль.</li><li>У блоці «Наважка на бак» буде написано, скільки <b>грамів</b> кожного добрива відважити на весь бак. Розчиняйте по черзі, добре перемішуючи.</li><li>У «Фактичному складі» зелений колір — усе гаразд, жовтий — відхилення 15–25%, червоний — понад 25%.</li></ol><div class="how-tip">Зверху показано розрахунковий EC розчину. Це орієнтир — завжди перевіряйте EC і pH приладом.</div></div>
@@ -926,8 +931,22 @@
     <div class="modal-card">
         <h3 class="modal-title" data-i18n="modalSaveTitle">Зберегти профіль</h3>
         <p class="modal-desc" data-i18n="modalSaveDesc">Введіть назву для поточного набору елементів та добрив:</p>
+        <div class="cf-crop">
+            <label><span data-i18n="cropNameLabel">Культура (необов'язково)</span>
+                <input type="text" id="modalCropName" list="modalCropList" maxlength="30" data-i18n-placeholder="cropNamePh" placeholder="Наприклад: Мелісa"></label>
+            <datalist id="modalCropList"></datalist>
+            <label><span data-i18n="cropIconLabel">Значок</span><select id="modalCropIcon"><option>🌱</option><option>🌿</option><option>🥬</option><option>🥒</option><option>🍅</option><option>🫑</option><option>🌶️</option><option>🍓</option><option>🍆</option><option>🥕</option><option>🧅</option><option>🌸</option><option>🌵</option><option>🍋</option></select></label>
+        </div>
+        <label class="cf-name" data-i18n="profileNameLabel">Назва профілю</label>
         <div class="modal-input">
             <input type="text" id="modalProfileNameInput" data-i18n-placeholder="placeholderProfile" placeholder="Наприклад: Мій новий профіль" onkeydown="if(event.key==='Enter') confirmSaveProfile()">
+        </div>
+        <p class="modal-desc cf-range-title"><span data-i18n="rangeLabel">Орієнтир EC і pH (необов'язково)</span></p>
+        <div class="cf-range">
+            <label>EC min, <span class="ec-unit-label">EC</span><input type="number" id="modalEcMin" min="0" step="0.1" inputmode="decimal"></label>
+            <label>EC max, <span class="ec-unit-label">EC</span><input type="number" id="modalEcMax" min="0" step="0.1" inputmode="decimal"></label>
+            <label>pH min<input type="number" id="modalPhMin" min="0" max="14" step="0.1" inputmode="decimal"></label>
+            <label>pH max<input type="number" id="modalPhMax" min="0" max="14" step="0.1" inputmode="decimal"></label>
         </div>
         <div class="modal-buttons">
             <button class="btn-copy" onclick="closeSaveModal()" data-i18n="btnCancel">Скасувати</button>
