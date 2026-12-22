@@ -188,6 +188,64 @@ const presetProfilesData = {
     strawberry_start: { targetElements: { n: 8.5, no3: 7.5, nh4: 1.0, p: 2.2, k: 11.0, ca: 7.5, mg: 2.2, s: 5.0, fe: 0.12, mn: 0.018, b: 0.012, zn: 0.012, cu: 0.004, mo: 0.0015 }, fertilizers: [] },
     strawberry_fruit: { targetElements: { n: 11.0, no3: 10.0, nh4: 1.0, p: 2.5, k: 17.0, ca: 9.5, mg: 3.0, s: 7.0, fe: 0.15, mn: 0.02, b: 0.015, zn: 0.015, cu: 0.005, mo: 0.002 }, fertilizers: [] },
     salad: { targetElements: { n: 9.0, no3: 8.0, nh4: 1.0, p: 2.0, k: 13.0, ca: 8.0, mg: 2.5, s: 5.5, fe: 0.10, mn: 0.015, b: 0.01, zn: 0.01, cu: 0.004, mo: 0.0015 }, fertilizers: [] },
+    // greens:start
+    herb_basil: { targetElements: { n: 11.7, no3: 10.9, nh4: 0.8, p: 2.4, k: 16.4, ca: 7.0, mg: 1.9, s: 2.9, fe: 0.1, mn: 0.025, b: 0.016, zn: 0.013, cu: 0.0023, mo: 0.0024 }, range: { ec: [1.0, 1.6], ph: [5.5, 6.0] }, fertilizers: [
+            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.95 },
+            { key: "kristalonRed", n: 12.0, no3: 10.1, nh4: 1.9, p: 5.2, k: 29.9, ca: 0, mg: 0.6, s: 1.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.90 },
+            { key: "potassiumNitrate", n: 13.5, no3: 13.5, nh4: 0, p: 0, k: 38.0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.05 },
+            { key: "mkp", n: 0, no3: 0, nh4: 0, p: 22.7, k: 28.2, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
+            { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
+            { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.30 }
+        ] },
+    herb_arugula: { targetElements: { n: 15.3, no3: 14.3, nh4: 1.0, p: 3.2, k: 21.4, ca: 9.2, mg: 2.4, s: 3.8, fe: 0.1, mn: 0.025, b: 0.016, zn: 0.013, cu: 0.0023, mo: 0.0024 }, range: { ec: [1.4, 1.8], ph: [5.5, 6.5] }, fertilizers: [
+            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.95 },
+            { key: "kristalonRed", n: 12.0, no3: 10.1, nh4: 1.9, p: 5.2, k: 29.9, ca: 0, mg: 0.6, s: 1.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.90 },
+            { key: "potassiumNitrate", n: 13.5, no3: 13.5, nh4: 0, p: 0, k: 38.0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.05 },
+            { key: "mkp", n: 0, no3: 0, nh4: 0, p: 22.7, k: 28.2, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
+            { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
+            { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.30 }
+        ] },
+    herb_spinach: { targetElements: { n: 20.6, no3: 19.2, nh4: 1.4, p: 4.2, k: 28.8, ca: 12.3, mg: 3.3, s: 5.1, fe: 0.1, mn: 0.025, b: 0.016, zn: 0.013, cu: 0.0023, mo: 0.0024 }, range: { ec: [1.8, 2.3], ph: [6.0, 7.0] }, fertilizers: [
+            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.95 },
+            { key: "kristalonRed", n: 12.0, no3: 10.1, nh4: 1.9, p: 5.2, k: 29.9, ca: 0, mg: 0.6, s: 1.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.90 },
+            { key: "potassiumNitrate", n: 13.5, no3: 13.5, nh4: 0, p: 0, k: 38.0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.05 },
+            { key: "mkp", n: 0, no3: 0, nh4: 0, p: 22.7, k: 28.2, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
+            { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
+            { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.30 }
+        ] },
+    herb_parsley: { targetElements: { n: 20.0, no3: 18.6, nh4: 1.3, p: 4.1, k: 27.9, ca: 12.0, mg: 3.2, s: 4.9, fe: 0.1, mn: 0.025, b: 0.016, zn: 0.013, cu: 0.0023, mo: 0.0024 }, range: { ec: [1.8, 2.2], ph: [6.0, 6.5] }, fertilizers: [
+            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.95 },
+            { key: "kristalonRed", n: 12.0, no3: 10.1, nh4: 1.9, p: 5.2, k: 29.9, ca: 0, mg: 0.6, s: 1.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.90 },
+            { key: "potassiumNitrate", n: 13.5, no3: 13.5, nh4: 0, p: 0, k: 38.0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.05 },
+            { key: "mkp", n: 0, no3: 0, nh4: 0, p: 22.7, k: 28.2, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
+            { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
+            { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.30 }
+        ] },
+    herb_dill: { targetElements: { n: 15.3, no3: 14.3, nh4: 1.0, p: 3.2, k: 21.4, ca: 9.2, mg: 2.4, s: 3.8, fe: 0.1, mn: 0.025, b: 0.016, zn: 0.013, cu: 0.0023, mo: 0.0024 }, range: { ec: [1.4, 1.8], ph: [5.5, 6.5] }, fertilizers: [
+            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.95 },
+            { key: "kristalonRed", n: 12.0, no3: 10.1, nh4: 1.9, p: 5.2, k: 29.9, ca: 0, mg: 0.6, s: 1.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.90 },
+            { key: "potassiumNitrate", n: 13.5, no3: 13.5, nh4: 0, p: 0, k: 38.0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.05 },
+            { key: "mkp", n: 0, no3: 0, nh4: 0, p: 22.7, k: 28.2, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
+            { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
+            { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.30 }
+        ] },
+    herb_cilantro: { targetElements: { n: 15.3, no3: 14.3, nh4: 1.0, p: 3.2, k: 21.4, ca: 9.2, mg: 2.4, s: 3.8, fe: 0.1, mn: 0.025, b: 0.016, zn: 0.013, cu: 0.0023, mo: 0.0024 }, range: { ec: [1.4, 1.8], ph: [6.0, 6.5] }, fertilizers: [
+            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.95 },
+            { key: "kristalonRed", n: 12.0, no3: 10.1, nh4: 1.9, p: 5.2, k: 29.9, ca: 0, mg: 0.6, s: 1.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.90 },
+            { key: "potassiumNitrate", n: 13.5, no3: 13.5, nh4: 0, p: 0, k: 38.0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.05 },
+            { key: "mkp", n: 0, no3: 0, nh4: 0, p: 22.7, k: 28.2, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
+            { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
+            { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.30 }
+        ] },
+    herb_mint: { targetElements: { n: 22.2, no3: 20.7, nh4: 1.5, p: 4.6, k: 31.1, ca: 13.3, mg: 3.6, s: 5.5, fe: 0.1, mn: 0.025, b: 0.016, zn: 0.013, cu: 0.0023, mo: 0.0024 }, range: { ec: [2.0, 2.4], ph: [5.5, 6.5] }, fertilizers: [
+            { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.95 },
+            { key: "kristalonRed", n: 12.0, no3: 10.1, nh4: 1.9, p: 5.2, k: 29.9, ca: 0, mg: 0.6, s: 1.0, fe: 0.07, mn: 0.04, b: 0.025, zn: 0.025, cu: 0.01, mo: 0.004, ecFactor: 0.90 },
+            { key: "potassiumNitrate", n: 13.5, no3: 13.5, nh4: 0, p: 0, k: 38.0, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 1.05 },
+            { key: "mkp", n: 0, no3: 0, nh4: 0, p: 22.7, k: 28.2, ca: 0, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
+            { key: "magnesiumSulf",  n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 9.6, s: 13, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.85 },
+            { key: "ironChelate", n: 0, no3: 0, nh4: 0, p: 0, k: 0, ca: 0, mg: 0, s: 0, fe: 6, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.30 }
+        ] },
+    // greens:end
     lemon: { targetElements: { n: 11.0, no3: 9.5, nh4: 1.5, p: 2.5, k: 16.0, ca: 10.0, mg: 3.0, s: 7.0, fe: 0.20, mn: 0.02, b: 0.015, zn: 0.015, cu: 0.005, mo: 0.002 }, fertilizers: [] },
     lemon_sub: { targetElements: { n: 9.0, no3: 8.5, nh4: 0.5, p: 2.0, k: 11.0, ca: 8.0, mg: 2.5, s: 4.0, fe: 0.15, mn: 0.02, b: 0.012, zn: 0.012, cu: 0.004, mo: 0.0015 }, fertilizers: [
             { key: "calciumNitrate", n: 15.5, no3: 14.4, nh4: 1.1, p: 0, k: 0, ca: 19, mg: 0, s: 0, fe: 0, mn: 0, b: 0, zn: 0, cu: 0, mo: 0, ecFactor: 0.95 },
@@ -502,6 +560,7 @@ function applyPresetProfile() {
     if (!profileObj) return;
 
     setTargetElementsFromBase(profileObj.targetElements || {});
+    if (profileObj.range) document.getElementById('targetPh').value = +((profileObj.range.ph[0] + profileObj.range.ph[1]) / 2).toFixed(1);
 
     presetSelect.dataset.prev = profileKey;
     // Built-in profiles keep their fertilizer composition but never impose
@@ -2820,4 +2879,165 @@ async function checkForNewVersion(force) {
         if (document.visibilityState === 'visible' && Date.now() - lastUpdateCheck > UPDATE_RECHECK_MS) checkForNewVersion(false);
     });
     setInterval(() => checkForNewVersion(false), UPDATE_RECHECK_MS);
+})();
+
+// ---------- Dashboard (redesign 1.8): crop picker and summary cards ----------
+// Display only. Every number shown here is read from elements the calculator already fills in; nothing is calculated here.
+const DASH_CROPS = [
+    { id: 'cucumber',   icon: '🥒', key: 'cropCucumber',   profiles: ['cucumber_start', 'cucumber_fruit'] },
+    { id: 'tomato',     icon: '🍅', key: 'cropTomato',     profiles: ['tomato_start', 'tomato_fruit'] },
+    { id: 'salad',      icon: '🥬', key: 'cropSalad',      profiles: ['salad'] },
+    { id: 'greens',     icon: '🌿', key: 'cropGreens',     profiles: ['herb_basil', 'herb_arugula', 'herb_spinach', 'herb_parsley', 'herb_dill', 'herb_cilantro', 'herb_mint'] },
+    { id: 'pepper',     icon: '🫑', key: 'cropPepper',     profiles: ['pepper_start', 'pepper_fruit'] },
+    { id: 'strawberry', icon: '🍓', key: 'cropStrawberry', profiles: ['strawberry_start', 'strawberry_fruit'] },
+    { id: 'citrus',     icon: '🍋', key: 'cropCitrus',     profiles: ['lemon', 'lemon_sub', 'lime_work'] },
+    { id: 'melon',      icon: '🍉', key: 'cropMelon',      profiles: ['watermelon'] },
+    { id: 'banana',     icon: '🍌', key: 'cropBanana',     profiles: ['banana'] },
+    { id: 'start',      icon: '🌱', key: 'cropStart',      profiles: ['start_general'] }
+];
+let dashPickerSig = '', dashRaf = 0;
+
+function dashProfileLabel(opt) {                    // "🍅 Tomato: Fruiting" -> "Fruiting"; "🍋 Lemon" -> "Lemon"
+    const text = (opt.textContent || '').trim();
+    const i = text.indexOf(':');
+    return (i >= 0 ? text.slice(i + 1) : text.replace(/^[^\p{L}\p{N}]+/u, '')).trim();
+}
+
+function chooseProfile(value) {                      // same thing as picking it in the profile list
+    const sel = document.getElementById('presetProfile');
+    if (!sel) return;
+    sel.value = value;
+    applyPresetProfile();
+}
+
+function renderCropPicker() {
+    const list = document.getElementById('cropList'), sel = document.getElementById('presetProfile');
+    if (!list || !sel) return;
+    const current = sel.value;
+    const sig = current + '|' + currentLang + '|' + sel.options.length;
+    if (sig === dashPickerSig) return;               // nothing changed: keep the buttons (and focus) as they are
+    dashPickerSig = sig;
+    const opts = {};
+    Array.from(sel.options).forEach(o => { opts[o.value] = o; });
+    const frag = document.createDocumentFragment();
+    DASH_CROPS.forEach(c => {
+        const present = c.profiles.filter(v => opts[v]);
+        if (!present.length) return;
+        const active = present.indexOf(current) >= 0;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'crop-item' + (active ? ' active' : '');
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.innerHTML = `<span class="ci-ico" aria-hidden="true">${c.icon}</span><span class="ci-name">${escapeHtml(t(c.key))}</span>`;
+        btn.addEventListener('click', () => { if (!active) chooseProfile(present.find(v => /_fruit$/.test(v)) || present[0]); });
+        frag.appendChild(btn);
+        if (active && present.length > 1) {
+            const stages = document.createElement('div');
+            stages.className = 'crop-stages';
+            present.forEach(v => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'crop-stage' + (v === current ? ' active' : '');
+                b.textContent = dashProfileLabel(opts[v]);
+                b.addEventListener('click', () => chooseProfile(v));
+                stages.appendChild(b);
+            });
+            frag.appendChild(stages);
+        }
+    });
+    list.replaceChildren(frag);
+}
+
+function dashText(id) { const e = document.getElementById(id); return e ? e.textContent.trim() : ''; }
+function dashSet(id, text) { const e = document.getElementById(id); if (e && e.textContent !== text) e.textContent = text; }
+function dashHtml(id, html) { const e = document.getElementById(id); if (e && e.innerHTML !== html) e.innerHTML = html; }
+function dashNum(id) { const e = document.getElementById(id); return e ? parseVal(e.value) : 0; }
+
+function renderDashboardSummary() {
+    // tiles: copies of the header read-outs
+    dashSet('tileEcVal', dashText('headerTotalEc') || '0.00');
+    dashSet('tilePhVal', dashText('headerTotalPh') || '—');
+    const phBox = document.getElementById('headerPhBox'), tile = document.getElementById('tilePh');
+    if (tile) { const st = (phBox && phBox.dataset.state) || 'none'; if (tile.dataset.state !== st) tile.dataset.state = st; }
+
+    // status: how many main elements are within 15 / 25 % of the target (the colours already used in the composition grid)
+    let ok = 0, warn = 0, bad = 0;
+    ['fN', 'fP', 'fK', 'fCa', 'fMg', 'fS'].forEach(id => {     // the six main elements, like the tiles in the design
+        const sp = document.querySelector('#' + id + ' span');
+        if (!sp) return;
+        if (sp.classList.contains('val-diff-danger')) bad++;
+        else if (sp.classList.contains('val-diff-warn')) warn++;
+        else if (sp.classList.contains('val-diff-ok')) ok++;
+    });
+    const state = bad ? 'bad' : warn ? 'warn' : ok ? 'ok' : 'none';
+    const status = document.getElementById('dashStatus');
+    if (status) {
+        const text = t({ ok: 'dashStatusOk', warn: 'dashStatusWarn', bad: 'dashStatusBad', none: 'dashStatusNone' }[state]);
+        if (status.dataset.state !== state) status.dataset.state = state;
+        if (status.textContent !== text) status.textContent = text;
+    }
+
+    // pH correction card
+    const phDone = document.getElementById('phCorrectionResult');
+    if (phDone && phDone.style.display === 'block' && dashText('phBigNum')) {
+        dashHtml('sumPhMain', `${escapeHtml(dashText('phBigNum'))}<small>${escapeHtml(dashText('phBigUnit'))}</small>`);
+        dashSet('sumPhSub', dashText('phBigLabel'));
+    } else {
+        dashHtml('sumPhMain', '—'); dashSet('sumPhSub', t('dashPhEmpty'));
+    }
+    // EC correction card
+    if (dashNum('curEc') > 0 || dashNum('targetEc') > 0) {
+        dashHtml('sumEcMain', `${escapeHtml(dashText('boostEcNeeded'))}<small>${escapeHtml(ecLabel())}</small>`);
+        dashSet('sumEcSub', t('boostNeededLabel'));
+    } else {
+        dashHtml('sumEcMain', '—'); dashSet('sumEcSub', t('dashEcEmpty'));
+    }
+    // water top-up card
+    if (dashNum('waterCurVol') > 0) {
+        dashHtml('sumWaterMain', escapeHtml(dashText('waterAddNeededDisplay')));
+        dashSet('sumWaterSub', t('waterAddLabel'));
+    } else {
+        dashHtml('sumWaterMain', '—'); dashSet('sumWaterSub', t('dashWaterEmpty'));
+    }
+}
+
+function renderHerbRange() {                        // recommended EC / pH for the selected herb
+    const box = document.getElementById('herbRange'), sel = document.getElementById('presetProfile');
+    if (!box || !sel) return;
+    const r = (presetProfilesData[sel.value] || {}).range;
+    box.hidden = !r;
+    if (!r) return;
+    const total = parseFloat(dashText('headerTotalEc').replace(',', '.')) || 0;
+    const lo = parseFloat(fmtEc(r.ec[0])), hi = parseFloat(fmtEc(r.ec[1]));
+    let text = t('herbRange', { ec: `${fmtEc(r.ec[0])}–${fmtEc(r.ec[1])} ${ecLabel()}`, ph: `${r.ph[0].toFixed(1)}–${r.ph[1].toFixed(1)}` });
+    const state = !total ? 'none' : total < lo || total > hi ? 'out' : 'in';
+    text += ' ' + t(state === 'none' ? 'herbFit' : state === 'out' ? 'herbOut' : 'herbIn');
+    if (box.textContent !== text) box.textContent = text;
+    box.dataset.state = state;
+}
+
+function renderDashboard() {
+    dashRaf = 0;
+    try { renderCropPicker(); renderDashboardSummary(); renderHerbRange(); } catch (e) { /* the dashboard is decoration: never break the calculator */ }
+}
+function scheduleDashboard() { if (!dashRaf) dashRaf = requestAnimationFrame(renderDashboard); }
+
+(function initDashboard() {
+    const watch = ['.readouts', 'phCorrectionResult', 'boostEcNeeded', 'waterAddNeededDisplay', 'presetProfile',
+                   'fN', 'fNo3', 'fNh4', 'fP', 'fK', 'fCa', 'fMg', 'fS'];
+    const mo = new MutationObserver(scheduleDashboard);
+    watch.forEach(id => {
+        const el = id.charAt(0) === '.' ? document.querySelector(id) : document.getElementById(id);
+        if (el) mo.observe(el, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['style', 'class', 'data-state', 'data-status', 'value'] });
+    });
+    const sel = document.getElementById('presetProfile');
+    if (sel) sel.addEventListener('change', scheduleDashboard);
+    // value changes made by code do not fire events: look again after every calculation and language change
+    ['calculateAll', 'changeLanguage'].forEach(name => {
+        const orig = window[name];
+        if (typeof orig !== 'function') return;
+        window[name] = function () { const r = orig.apply(this, arguments); scheduleDashboard(); return r; };
+    });
+    scheduleDashboard();
+    window.addEventListener('load', scheduleDashboard);
 })();
