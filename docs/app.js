@@ -2861,7 +2861,7 @@ function renderUpdateBanner(focusNow) {
         box.innerHTML = `
         <div class="update-card" role="alertdialog" aria-modal="true" aria-labelledby="updateTitle" aria-describedby="updateBannerMsg">
             <div class="update-head">
-                <svg class="update-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+                <span class="update-logo" aria-hidden="true"></span>
                 <h2 id="updateTitle"></h2>
             </div>
             <div class="update-versions" aria-hidden="true"><span></span><i>→</i><strong></strong></div>
@@ -2872,6 +2872,14 @@ function renderUpdateBanner(focusNow) {
                 <button type="button" class="btn-copy" id="updateLaterBtn" onclick="snoozeUpdate()"></button>
             </div>
         </div>`;
+        // The animated copy of the header logo; the size attributes keep it small even with an older style.css.
+        const logo = document.querySelector('.brand-logo svg');
+        if (logo) {
+            const copy = logo.cloneNode(true);
+            copy.setAttribute('width', '56');
+            copy.setAttribute('height', '56');
+            box.querySelector('.update-logo').appendChild(copy);
+        }
         document.body.appendChild(box);
         document.addEventListener('keydown', onUpdateKey);
     }
