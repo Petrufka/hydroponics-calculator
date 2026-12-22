@@ -553,6 +553,14 @@
 
             <div class="ph-sub">
                 <div class="ph-sub-title" data-i18n="phSub1">Що показують ваші тести</div>
+                <div class="field ph-sample">
+                    <label for="phSample" data-i18n="phSampleLabel">Що ви міряли?</label>
+                    <select id="phSample" onchange="calculateAll()">
+                        <option value="water" data-i18n="phSampleWater">Воду, до внесення добрив</option>
+                        <option value="solution" data-i18n="phSampleSolution">Готовий розчин із добривами</option>
+                    </select>
+                    <div class="ph-field-help" data-i18n="phSampleHelp">Від цього залежить доза. KH вказуйте для вихідної води, а якщо кислоту вже додавали — виміряйте KH розчину заново.</div>
+                </div>
                 <div class="ph-grid">
                     <div class="field">
                         <label for="curPh" data-tip="tipCurPh" data-i18n="labelCurPh">Поточний pH</label>

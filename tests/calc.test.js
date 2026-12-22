@@ -41,6 +41,33 @@ test('phosphate correction is based on the change from the measured state', () =
     assert.ok(dose > noPhosphate, 'protonating phosphate as pH falls must add to the acid demand');
 });
 
+// Cucumber (fruiting) recipe: P 28.3 mg/L, water KH 100 mg/L CaCO3, pH 7.5 -> 5.8, 100 L, 85 % H3PO4.
+const CUCUMBER = { curPh: 7.5, targetPh: 5.8, volume: 100, eqMl: PHOS, alkEq: 100 / 50000, pMmol: 28.3 / 30.974 };
+
+test('measured source water: fertilizer phosphate lowers the acid dose', () => {
+    const ml = C.acidNeededMl({ ...CUCUMBER, sample: 'water' });
+    near(ml, 10.22, 0.02);
+    assert.ok(ml < C.acidNeededMl({ ...CUCUMBER, pMmol: 0, sample: 'water' }));
+    near(C.phAfterDose({ ...CUCUMBER, dose: ml, sample: 'water' }).ph, 5.8, 1e-6);
+});
+
+test('same tank, same dose: measuring the water or the mixed solution gives one answer', () => {
+    for (const kh of [40, 100, 250]) {
+        for (const curPh of [7, 7.5, 8.2]) {
+            const o = { ...CUCUMBER, curPh, alkEq: kh / 50000 };
+            // pH of the tank once the fertilizers are dissolved, before any acid
+            const mixedPh = C.phAfterDose({ ...o, dose: 1e-9, sample: 'water' }).ph;
+            assert.ok(mixedPh < curPh);
+            near(C.acidNeededMl({ ...o, curPh: mixedPh, sample: 'solution' }), C.acidNeededMl({ ...o, sample: 'water' }), 1e-3);
+        }
+    }
+});
+
+test('water sample without phosphate equals solution sample without phosphate', () => {
+    const o = { ...CUCUMBER, pMmol: 0 };
+    assert.equal(C.acidNeededMl({ ...o, sample: 'water' }), C.acidNeededMl({ ...o, sample: 'solution' }));
+});
+
 test('phAfterDose reports an exhausted buffer for a huge dose', () => {
     const r = C.phAfterDose({ dose: 50, curPh: 7.8, volume: 10, eqMl: PHOS, alkEq: 0.003, pMmol: 0 });
     assert.equal(r.exhausted, true);

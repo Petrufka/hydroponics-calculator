@@ -1405,7 +1405,7 @@ function acidNutrientNote(ml, volume) {
     const mgL = (ml * a.eqMl / preset.n) * preset.mass * 1000 / volume;
     return mgL >= 0.5 ? '<br>' + t(preset.noteKey, { mg: mgL.toFixed(1) }) : '';
 }
-const ACID_IDS = ['acidType', 'acidPct', 'acidDensity', 'acidMolar', 'acidBasic', 'acidAlkUnit', 'acidAlk', 'acidDose', 'baseType', 'basePct', 'baseDensity'];
+const ACID_IDS = ['acidType', 'acidPct', 'acidDensity', 'acidMolar', 'acidBasic', 'acidAlkUnit', 'acidAlk', 'acidDose', 'baseType', 'basePct', 'baseDensity', 'phSample'];
 const PKA1 = 6.35;
 
 function applyAcidPreset() {
@@ -1448,16 +1448,17 @@ function nutrientLoad() {
     return { pMmol: p * 10 / 30.974, nh4Mmol: nh4 * 10 / 14.007, no3Mmol: no3 * 10 / 14.007 };
 }
 
-function phosLoadEq(ph) {
-    return Calc.phosLoadEq(NUT.pMmol, ph);
+// What the user measured: source water (default) or the finished solution. See buffers() in calc.js.
+function phSample() {
+    return $('phSample').value === 'solution' ? 'solution' : 'water';
 }
 
 function phAfterDose(dose, curPh, volume) {
     const a = acidState();
-    return Calc.phAfterDose({ dose, curPh, volume, eqMl: a.eqMl, alkEq: a.alkEq, pMmol: NUT.pMmol });
+    return Calc.phAfterDose({ dose, curPh, volume, eqMl: a.eqMl, alkEq: a.alkEq, pMmol: NUT.pMmol, sample: phSample() });
 }
 
-function updateFertInfo(targetPh, volume) {
+function updateFertInfo(curPh, targetPh, volume) {
     const box = document.getElementById('phFertInfo');
     const n = NUT.nh4Mmol + NUT.no3Mmol;
     let html = '';
@@ -1470,10 +1471,13 @@ function updateFertInfo(targetPh, volume) {
             key = share < 8 ? 'trendBase' : (share <= 25 ? 'trendOk' : (share <= 35 ? 'trendAcid' : 'trendHigh'));
             html += (html ? '<br>' : '') + t('phFertN', { share: share.toFixed(0), trend: t(key) });
         }
-        const a = acidState();
-        if (NUT.pMmol > 0 && a.eqMl > 0 && a.alkEq > 0 && volume > 0 && targetPh > 0) {
-            const ml = phosLoadEq(targetPh) * volume / a.eqMl;
-            if (ml >= 0.05) html += (html ? '<br>' : '') + t('phFertP', { ml: ml.toFixed(2) });
+        // Real effect of the phosphate on the dose shown: with it minus without it.
+        if (NUT.pMmol > 0 && targetPh > 0 && curPh > targetPh) {
+            const withP = acidNeededMl(curPh, targetPh, volume);
+            const diff = withP === null ? 0 : withP - acidNeededMl(curPh, targetPh, volume, 0);
+            if (Math.abs(diff) >= 0.05) {
+                html += (html ? '<br>' : '') + t(diff < 0 ? 'phFertP' : 'phFertPMore', { ml: Math.abs(diff).toFixed(2) });
+            }
         }
     }
     box.dataset.trend = key;
@@ -1508,9 +1512,9 @@ function changeAlkUnit() {
     calculateAll();
 }
 
-function acidNeededMl(curPh, targetPh, volume) {
+function acidNeededMl(curPh, targetPh, volume, pMmol = NUT.pMmol) {
     const a = acidState();
-    return Calc.acidNeededMl({ curPh, targetPh, volume, eqMl: a.eqMl, alkEq: a.alkEq, pMmol: NUT.pMmol });
+    return Calc.acidNeededMl({ curPh, targetPh, volume, eqMl: a.eqMl, alkEq: a.alkEq, pMmol, sample: phSample() });
 }
 
 // Base (to raise pH): KOH solution is dosed in ml, KHCO3 powder in g.
@@ -1525,7 +1529,7 @@ function baseState() {
 function baseDose(curPh, targetPh, volume) {
     const b = baseState();
     const a = acidState();
-    return Calc.baseNeeded({ curPh, targetPh, volume, eqPerUnit: b.eqPerUnit, alkEq: a.alkEq, pMmol: NUT.pMmol });
+    return Calc.baseNeeded({ curPh, targetPh, volume, eqPerUnit: b.eqPerUnit, alkEq: a.alkEq, pMmol: NUT.pMmol, sample: phSample() });
 }
 
 function chooseBase(v) {
@@ -1675,7 +1679,7 @@ function renderPhPanel(ctx) {
         updateHeaderPh(curPh, 0, volume);
     }
 
-    updateFertInfo(targetPh, volume);
+    updateFertInfo(curPh, targetPh, volume);
 }
 
 function renderRecipeAndNutrients(ctx) {

@@ -33,14 +33,26 @@
         return pMmol / 1000 / (1 + Math.pow(10, 7.2 - ph));
     }
 
+    // Carbonate system and phosphate state (eq/L) behind the measured pH. o.sample says what was measured:
+    //  'water'    - source water, before fertilizers. No phosphate is dissolved yet; it arrives later as
+    //               H2PO4- and releases protons, so it lowers the acid demand.
+    //  'solution' - finished nutrient solution (default). The phosphate already sits at curPh and takes up
+    //               protons as the pH falls. Adding H2PO4- does not change total alkalinity (KH), so a KH
+    //               value, taken from the water or from the solution, includes the HPO4 2- share: subtract it.
+    function buffers(o) {
+        const phos0 = o.sample === 'water' ? 0 : phosLoadEq(o.pMmol || 0, o.curPh);
+        const hco3 = Math.max(0, o.alkEq - phos0);
+        return { hco3, co2: hco3 / Math.pow(10, o.curPh - PKA1), phos0 };
+    }
+
     // Signed equivalents per litre needed to move curPh -> targetPh: > 0 means acid, < 0 means base.
     // Returns null when the carbonate model cannot run (no alkalinity).
     function signedEq(o) {
         if (!(o.alkEq > 0)) return null;
-        const co2 = o.alkEq / Math.pow(10, o.curPh - PKA1);
+        const b = buffers(o);
         const r = Math.pow(10, o.targetPh - PKA1);
-        const phosphateDelta = phosLoadEq(o.pMmol || 0, o.targetPh) - phosLoadEq(o.pMmol || 0, o.curPh);
-        return (o.alkEq - r * co2) / (1 + r) - phosphateDelta;
+        const phosphateDelta = phosLoadEq(o.pMmol || 0, o.targetPh) - b.phos0;
+        return (b.hco3 - r * b.co2) / (1 + r) - phosphateDelta;
     }
 
     // Acid dose in ml for the whole tank (0 when no acid is needed), or null if it cannot be computed.
@@ -54,7 +66,7 @@
     // Returns null when it cannot be computed, { unreachable:true } when the target is beyond the carbonate model.
     function baseNeeded(o) {
         if (!(o.eqPerUnit > 0 && o.alkEq > 0 && o.volume > 0)) return null;
-        const co2 = o.alkEq / Math.pow(10, o.curPh - PKA1);
+        const co2 = buffers(o).co2;
         const x = -signedEq(o);
         if (!(x > 0)) return { amount: 0, kMgL: 0, unreachable: false };
         // The bicarbonate model is only valid up to about pH 8.3 (beyond it carbonate forms).
@@ -66,14 +78,12 @@
     function phAfterDose(o) {
         if (!(o.dose > 0 && o.eqMl > 0 && o.alkEq > 0 && o.volume > 0)) return null;
         const xa = o.dose * o.eqMl / o.volume;
-        const co2 = o.alkEq / Math.pow(10, o.curPh - PKA1);
-        const initialPhosphateLoad = phosLoadEq(o.pMmol || 0, o.curPh);
+        const b = buffers(o);
         const G = ph => {
-            // Only the change in phosphate dissociation consumes/releases protons;
-            // the initial state is already part of the measured solution.
-            const phosphateDelta = phosLoadEq(o.pMmol || 0, ph) - initialPhosphateLoad;
+            // Only the change in phosphate dissociation from the starting state consumes/releases protons.
+            const phosphateDelta = phosLoadEq(o.pMmol || 0, ph) - b.phos0;
             const x = xa + phosphateDelta;
-            return (o.alkEq - x) - Math.pow(10, ph - PKA1) * (co2 + x);
+            return (b.hco3 - x) - Math.pow(10, ph - PKA1) * (b.co2 + x);
         };
         if (G(4.5) < 0) return { ph: 4.5, exhausted: true };
         let lo = 4.5, hi = Math.max(o.curPh, 4.5);

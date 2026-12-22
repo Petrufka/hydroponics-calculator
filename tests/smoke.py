@@ -84,6 +84,12 @@ with sync_playwright() as p:
     pg.fill('#curPh', '7.8'); pg.fill('#targetPh', '5.8')
     acid = pg.inner_text('#phBigNum')
     check('acid dose computed', acid not in ('—', ''), acid)
+    # fertilizer phosphate must lower the dose for source water; the finished solution at the same pH needs more
+    pg.evaluate("NUT.pMmol = 1")
+    doses = pg.evaluate("['water', 'solution'].map(v => { $('phSample').value = v; return acidNeededMl(7.8, 5.8, 20); })")
+    no_p = pg.evaluate("acidNeededMl(7.8, 5.8, 20, 0)")
+    check('acid dose depends on what was measured', doses[0] < no_p < doses[1], (doses, no_p))
+    pg.select_option('#phSample', 'water')
     pg.fill('#curPh', '5.0'); pg.fill('#targetPh', '6.0')
     kmL = pg.inner_text('#phBigNum'); unit = pg.inner_text('#phBigUnit')
     check('KOH dose in ml', kmL not in ('—', '') and 'мл' in unit, (kmL, unit))

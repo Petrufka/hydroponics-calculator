@@ -1658,6 +1658,59 @@ const i18nPhClear = {
 };
 Object.keys(i18nPhClear).forEach(lang => Object.assign(i18n[lang], i18nPhClear[lang]));
 
+// pH tab: was the source water or the finished solution measured? Changes how fertilizer phosphate is counted.
+const i18nPhSample = {
+    "uk": {
+        "phSampleLabel": "Що ви міряли?",
+        "phSampleWater": "Воду, до внесення добрив",
+        "phSampleSolution": "Готовий розчин із добривами",
+        "phSampleHelp": "Від цього залежить доза. KH вказуйте для вихідної води, а якщо кислоту вже додавали — виміряйте KH розчину заново.",
+        "helpCurPh": "Виміряйте тестом або pH-метром саме те, що обрано вище.",
+        "phFertPMore": "Фосфати добрив у розчині теж поглинають кислоту: ≈{ml} мл уже враховано в дозі."
+    },
+    "ru": {
+        "phSampleLabel": "Что вы измеряли?",
+        "phSampleWater": "Воду, до внесения удобрений",
+        "phSampleSolution": "Готовый раствор с удобрениями",
+        "phSampleHelp": "От этого зависит доза. KH указывайте для исходной воды, а если кислоту уже добавляли — измерьте KH раствора заново.",
+        "helpCurPh": "Измерьте тестом или pH-метром именно то, что выбрано выше.",
+        "phFertPMore": "Фосфаты удобрений в растворе тоже поглощают кислоту: ≈{ml} мл уже учтено в дозе."
+    },
+    "en": {
+        "phSampleLabel": "What did you measure?",
+        "phSampleWater": "Water, before adding fertilisers",
+        "phSampleSolution": "Finished solution with fertilisers",
+        "phSampleHelp": "The dose depends on this. Use the KH of the source water; if acid has already been added, measure the KH of the solution again.",
+        "helpCurPh": "Use a test kit or pH meter on exactly what is selected above.",
+        "phFertPMore": "Fertiliser phosphate in the solution also takes up acid: about {ml} mL is already included in the dose."
+    },
+    "fr": {
+        "phSampleLabel": "Qu'avez-vous mesuré ?",
+        "phSampleWater": "L'eau, avant d'ajouter les engrais",
+        "phSampleSolution": "La solution prête, avec engrais",
+        "phSampleHelp": "La dose en dépend. Indiquez le KH de l'eau de départ ; si de l'acide a déjà été ajouté, mesurez à nouveau le KH de la solution.",
+        "helpCurPh": "Mesurez avec un test ou un pH-mètre exactement ce qui est choisi ci-dessus.",
+        "phFertPMore": "Les phosphates des engrais dans la solution absorbent aussi de l'acide : environ {ml} mL sont déjà inclus dans la dose."
+    },
+    "de": {
+        "phSampleLabel": "Was haben Sie gemessen?",
+        "phSampleWater": "Wasser, vor der Düngerzugabe",
+        "phSampleSolution": "Fertige Lösung mit Dünger",
+        "phSampleHelp": "Davon hängt die Dosis ab. Geben Sie die KH des Ausgangswassers an; wurde bereits Säure zugegeben, messen Sie die KH der Lösung neu.",
+        "helpCurPh": "Messen Sie mit Test oder pH-Meter genau das, was oben ausgewählt ist.",
+        "phFertPMore": "Das Phosphat der Dünger in der Lösung verbraucht ebenfalls Säure: etwa {ml} mL sind in der Dosis bereits enthalten."
+    },
+    "es": {
+        "phSampleLabel": "¿Qué ha medido?",
+        "phSampleWater": "El agua, antes de añadir fertilizantes",
+        "phSampleSolution": "La solución lista, con fertilizantes",
+        "phSampleHelp": "La dosis depende de esto. Indique el KH del agua de partida; si ya ha añadido ácido, vuelva a medir el KH de la solución.",
+        "helpCurPh": "Mida con un test o un medidor de pH exactamente lo que ha elegido arriba.",
+        "phFertPMore": "El fosfato de los fertilizantes en la solución también absorbe ácido: unos {ml} mL ya están incluidos en la dosis."
+    }
+};
+Object.keys(i18nPhSample).forEach(lang => Object.assign(i18n[lang], i18nPhSample[lang]));
+
 // SEO meta + header chip, kept in sync with the selected language.
 const i18nSeo = {
     "uk": {
