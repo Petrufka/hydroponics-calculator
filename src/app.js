@@ -2601,6 +2601,11 @@ function renderBannerMsg() {
     if (!el) return;
     const m = bannerMsg || { key: 'updNewVersions', vars: { cur: APP_VERSION, new: updateLatest.version } };
     el.textContent = t(m.key, m.vars);
+    // State drives the look: offer (version numbers), busy (progress bar), error.
+    const card = el.closest('.update-card');
+    card.classList.toggle('is-offer', !bannerMsg && updateLatest.version !== APP_VERSION);
+    card.classList.toggle('is-busy', updateBusy);
+    card.classList.toggle('is-error', !!bannerMsg && bannerMsg.key === 'updOffline');
 }
 function setBannerMsg(key, vars) { bannerMsg = { key, vars }; renderBannerMsg(); }
 
@@ -2831,34 +2836,55 @@ function hideUpdateBanner() {
     if (box) box.hidden = true;
 }
 
+function onUpdateKey(ev) {                  // Esc = "Later", Tab stays inside the card
+    const box = document.getElementById('updateBanner');
+    if (!box || box.hidden) return;
+    const later = document.getElementById('updateLaterBtn');
+    if (ev.key === 'Escape' && later && !later.disabled) later.click();
+    if (ev.key !== 'Tab') return;
+    const list = Array.from(box.querySelectorAll('button:not(:disabled)'));
+    ev.preventDefault();
+    if (!list.length) return;
+    const i = list.indexOf(document.activeElement);
+    const next = i < 0 ? 0 : (i + (ev.shiftKey ? -1 : 1) + list.length) % list.length;
+    list[next].focus();
+}
+
+// The card is built once, then only updated, so the entrance animation does not replay.
 function renderUpdateBanner(focusNow) {
     let box = document.getElementById('updateBanner');
     if (!box) {
         box = document.createElement('div');
         box.id = 'updateBanner';
         box.className = 'update-banner';
-        document.body.appendChild(box);
-        document.addEventListener('keydown', ev => {          // Esc = "Later"
-            const b = document.getElementById('updateBanner');
-            const later = document.getElementById('updateLaterBtn');
-            if (ev.key === 'Escape' && b && !b.hidden && later && !later.disabled) later.click();
-        });
-    }
-    const dis = updateBusy ? ' disabled' : '';
-    box.innerHTML = `
+        box.hidden = true;
+        box.innerHTML = `
         <div class="update-card" role="alertdialog" aria-modal="true" aria-labelledby="updateTitle" aria-describedby="updateBannerMsg">
-            <div class="update-card-icon" aria-hidden="true">🔔</div>
-            <h2 id="updateTitle">${t('updNewTitle')}</h2>
-            <p id="updateBannerMsg"></p>
+            <div class="update-head">
+                <svg class="update-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+                <h2 id="updateTitle"></h2>
+            </div>
+            <div class="update-versions" aria-hidden="true"><span></span><i>→</i><strong></strong></div>
+            <p id="updateBannerMsg" aria-live="polite"></p>
+            <div class="update-progress" aria-hidden="true"></div>
             <div class="update-card-actions">
-                <button type="button" class="btn-action" id="updateNowBtn" onclick="installUpdate()"${dis}>${t('updNow')}</button>
-                <button type="button" class="btn-copy" id="updateLaterBtn" onclick="snoozeUpdate()"${dis}>${t('updLater')}</button>
+                <button type="button" class="btn-action" id="updateNowBtn" onclick="installUpdate()"></button>
+                <button type="button" class="btn-copy" id="updateLaterBtn" onclick="snoozeUpdate()"></button>
             </div>
         </div>`;
-    renderBannerMsg();
+        document.body.appendChild(box);
+        document.addEventListener('keydown', onUpdateKey);
+    }
+    box.querySelector('#updateTitle').textContent = t('updNewTitle');
+    box.querySelector('.update-versions span').textContent = APP_VERSION;
+    box.querySelector('.update-versions strong').textContent = updateLatest.version;
+    const now = box.querySelector('#updateNowBtn'), later = box.querySelector('#updateLaterBtn');
+    now.textContent = t('updNow');
+    later.textContent = t('updLater');
+    now.disabled = later.disabled = updateBusy;
     box.hidden = false;
-    const now = document.getElementById('updateNowBtn');
-    if (focusNow && now && !updateBusy) now.focus();
+    renderBannerMsg();
+    if (focusNow && !updateBusy) now.focus();
 }
 
 function showUpdateBanner(latest) {
