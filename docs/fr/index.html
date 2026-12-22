@@ -3,7 +3,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/><meta content="66c0f18597" name="app-build"/><meta content="1.8.8" name="app-version"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/><meta content="95e1c1fa9a" name="app-build"/><meta content="1.8.8" name="app-version"/>
 <title id="pageTitle">Calculateur d'hydroponie (EC &amp; pH) — dosage des engrais, pH, EC</title>
 <meta content="Calculateur d'hydroponie gratuit : dosage des engrais par bac, EC, pH, dose d'acide et appoint d'eau. Profils tomate, concombre, fraise, citron." id="metaDesc" name="description"/>
 <meta content="калькулятор гідропоніки, гідропоніка, EC, pH, розрахунок добрив, живильний розчин, hydroponics calculator, nutrient solution, Kristalon, кальцієва селітра" name="keywords"/>
@@ -2137,7 +2137,7 @@ html body .app-header #langDropdown{
 <script src="../i18n.js"></script>
 <script src="../i18n.extra.js"></script>
 <script src="../calc.js"></script>
-<script src="../app.js?v=66c0f18597"></script>
+<script src="../app.js?v=95e1c1fa9a"></script>
 </body>
 </html>
 <style id="mobile-header-shadow-clip-v87">
@@ -2347,6 +2347,45 @@ html body .app-header :is(.header-social-link,.btn-share,#langDropdown):focus-vi
     padding-top:22px!important;
     padding-bottom:22px!important;
     align-items:center!important;
+  }
+}
+</style>
+<style id="wide-header-height-final-v95">
+/* Final wide-desktop override: neutralize legacy fixed card heights and excess
+   vertical padding that were reintroduced by older inline header patches. */
+@media (min-width: 1440px) {
+  html body .app-header {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-block: 0 !important;
+  }
+  html body .app-header .app-header-inner {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 10px 28px !important;
+    row-gap: 4px !important;
+    column-gap: 18px !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+  }
+  html body .app-header .readouts {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    align-self: center !important;
+    align-items: stretch !important;
+  }
+  html body .app-header .readout {
+    height: auto !important;
+    min-height: 58px !important;
+    max-height: none !important;
+    padding: 8px 12px !important;
+    box-sizing: border-box !important;
+  }
+  html body .app-header .header-social-and-lang,
+  html body .app-header .hdr-tools {
+    min-height: 0 !important;
+    align-self: center !important;
   }
 }
 </style>
